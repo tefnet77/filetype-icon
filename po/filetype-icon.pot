@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: filetype-icon 0.2.0\n"
+"Project-Id-Version: filetype-icon 0.2.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 15:28+0100\n"
+"POT-Creation-Date: 2026-11-28 15:45+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -105,7 +105,7 @@ msgstr ""
 #: filetypeicon/core.py:402
 #, python-brace-format
 msgid ""
-"El tema «{theme}» ya pinta un icono para «{icon}» (vía {providers}); el "
+"El tema «{theme}» ya incluye un icono para «{icon}» (vía {providers}); el "
 "instalado no se verá mientras ese tema esté activo."
 msgstr ""
 
@@ -350,7 +350,7 @@ msgstr ""
 #: filetypeicon/ui.py:561
 #, python-brace-format
 msgid ""
-"El tema «{theme}» ya pinta ese icono (vía {providers}), así que lo que "
+"El tema «{theme}» ya incluye ese icono (vía {providers}), así que lo que "
 "instales en hicolor no se verá."
 msgstr ""
 

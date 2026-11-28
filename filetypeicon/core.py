@@ -399,7 +399,7 @@ def apply_to_ext(ext, svg_path, files=(), generate_pngs=None,
     warnings = list(plan.warnings)
     if conflict and not overwrite_theme:
         warnings.append(_(
-            "El tema «{theme}» ya pinta un icono para «{icon}» (vía "
+            "El tema «{theme}» ya incluye un icono para «{icon}» (vía "
             "{providers}); el instalado no se verá mientras ese tema esté "
             "activo.").format(theme=conflict["active"], icon=plan.icon_name,
                               providers=", ".join(conflict["providers"])))

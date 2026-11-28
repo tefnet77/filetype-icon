@@ -40,7 +40,7 @@ comandos para automatizar.
   ni se vea borroso.
 - Valida el SVG de verdad (UTF-16 → UTF-8 y render real con librsvg): un SVG
   ilegible se ignora en silencio en GTK y acabarías viendo el icono genérico.
-- Detecta cuándo **el tema de iconos activo ya pinta ese icono** y avisa antes
+- Detecta cuándo **el tema de iconos activo ya incluye ese icono** y avisa antes
   de instalar: puedes sobrescribirlo en el tema (incluida su variante
   `-symbolic`) o instalarlo igualmente sabiendo que no se verá.
 - «Restaurar» deshace todo: iconos, paquete MIME y lo sobrescrito en el tema.

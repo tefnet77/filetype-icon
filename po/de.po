@@ -64,8 +64,8 @@ msgstr "{path} kann nicht gelesen werden: {error}"
 msgid "SVG no válido: {error}"
 msgstr "Ungültiges SVG: {error}"
 
-msgid "El tema «{theme}» ya pinta un icono para «{icon}» (vía {providers}); el instalado no se verá mientras ese tema esté activo."
-msgstr "Das Theme «{theme}» zeichnet bereits ein Symbol für «{icon}» (über {providers}); das installierte bleibt unsichtbar, solange dieses Theme aktiv ist."
+msgid "El tema «{theme}» ya incluye un icono para «{icon}» (vía {providers}); el instalado no se verá mientras ese tema esté activo."
+msgstr "Das Theme «{theme}» enthält bereits ein Symbol für «{icon}» (über {providers}); das installierte bleibt unsichtbar, solange dieses Theme aktiv ist."
 
 msgid "El sistema sigue viendo «{type}» para .{ext}; puede hacer falta reiniciar Nemo o volver a iniciar sesión."
 msgstr "Das System sieht für .{ext} weiterhin «{type}»; eventuell müssen Nemo oder die Sitzung neu gestartet werden."
@@ -220,8 +220,8 @@ msgstr "Online-SVG"
 msgid "el tema activo"
 msgstr "das aktive Theme"
 
-msgid "El tema «{theme}» ya pinta ese icono (vía {providers}), así que lo que instales en hicolor no se verá."
-msgstr "Das Theme «{theme}» zeichnet dieses Symbol bereits (über {providers}); was in hicolor installiert wird, bleibt unsichtbar."
+msgid "El tema «{theme}» ya incluye ese icono (vía {providers}), así que lo que instales en hicolor no se verá."
+msgstr "Das Theme «{theme}» enthält dieses Symbol bereits (über {providers}); was in hicolor installiert wird, bleibt unsichtbar."
 
 msgid "Puedes sobrescribirlo en tu copia del tema, junto con su variante simbólica, o instalarlo igualmente aunque no se vea con este tema."
 msgstr "Du kannst es in deiner Kopie des Themes überschreiben, zusammen mit der symbolischen Variante, oder es trotzdem installieren, auch wenn es mit diesem Theme nicht sichtbar ist."

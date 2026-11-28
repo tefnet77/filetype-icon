@@ -558,7 +558,7 @@ class Window(Adw.ApplicationWindow):
         simbolico = any(d["symbolic"] for d in datos)
         nombres = ", ".join("." + e for e in exts)
         cuerpo = _(
-            "El tema «{theme}» ya pinta ese icono (vía {providers}), así que lo "
+            "El tema «{theme}» ya incluye ese icono (vía {providers}), así que lo "
             "que instales en hicolor no se verá."
         ).format(theme=activo, providers=", ".join(proveedores) or "—")
         cuerpo += "\n\n"
@@ -733,7 +733,7 @@ class Window(Adw.ApplicationWindow):
                 self.notify_banner(str(exc), error=True)
                 return
             # Nemo cachea los nombres de icono de cada fichero: sin reiniciarlo
-            # sigue pidiendo el icono borrado y pinta el de "desconocido".
+            # sigue pidiendo el icono borrado y muestra el de "desconocido".
             self.cfg = config.load()
             if self.cfg["restart_nemo"]:
                 directories = list({os.path.dirname(p) for p in self.files if p})

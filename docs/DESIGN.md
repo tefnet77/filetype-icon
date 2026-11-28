@@ -58,7 +58,7 @@ no lo reinstala: elimina los iconos instalados y deja que mande el genérico del
 sistema (`image-x-generic` y compañía), de modo que pulsar Restaurar siempre
 devuelve el aspecto de fábrica, no la personalización anterior.
 
-### Cuando el tema ya pinta ese icono
+### Cuando el tema ya incluye ese icono
 
 hicolor es el último eslabón de la cadena: si un tema anterior
 (`Mint-Y-Teal → Mint-Y → …`) ya tiene un icono con ese nombre, gana el suyo y
@@ -94,7 +94,7 @@ y sin `index.theme`, y el del sistema es el que declara directorios y herencia.
   apuntando al nombre propio, para que no haya competencia.
 - **Caché de iconos obsoleta**: un `icon-theme.cache` más antiguo que los
   ficheros nuevos se usa igualmente; hay que refrescarlo o borrarlo.
-- **Miniaturas**: si existe una miniatura del fichero, Nemo la pinta en vez del
+- **Miniaturas**: si existe una miniatura del fichero, Nemo la muestra en vez del
   icono. La preferencia «borrar miniaturas» limpia las claves
   `md5(file://ruta)` en `~/.cache/thumbnails/{normal,large,fail}`.
 
@@ -111,7 +111,7 @@ uxwing.com: revisa su licencia antes de redistribuirlos.
 - Reiniciar Nemo automáticamente después de aplicar **o restaurar** (por
   omisión, desactivado). Nemo guarda el nombre del icono de cada fichero al
   cargar la vista: si restauras y no lo reinicias, sigue pidiendo el icono
-  borrado y pinta el de «desconocido», que parece un documento genérico.
+  borrado y muestra el de «desconocido», que parece un documento genérico.
 - Generar PNG 16–256 (recomendado: un PNG existente gana al SVG nuevo).
 - Borrar la miniatura en caché de los archivos seleccionados.
 
@@ -177,7 +177,7 @@ is copied to `~/.local/share/filetype-icon/backups/<date>/icons/…` and
 system generic icon win (`image-x-generic` and friends), so pressing Restore
 always returns to the factory look, not to the previous customisation.
 
-### When the theme already draws that icon
+### When the theme already includes that icon
 
 hicolor is the last link of the chain: if an earlier theme
 (`Mint-Y-Teal → Mint-Y → …`) already has an icon with that name, its icon wins
@@ -231,7 +231,7 @@ licence before redistributing them.
 
 - Restart Nemo automatically after applying **or restoring** (off by default).
   Nemo remembers each file's icon name when it loads a view: if you restore and
-  do not restart it, it keeps asking for the deleted icon and paints the
+  do not restart it, it keeps asking for the deleted icon and shows the
   “unknown” one, which looks like a generic document.
 - Generate 16–256 PNGs (recommended: an existing PNG beats the new SVG).
 - Delete the cached thumbnail of the selected files.

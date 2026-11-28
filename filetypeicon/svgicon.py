@@ -366,7 +366,7 @@ def theme_icon_hits(icon_name, theme=None):
 def theme_conflict(icon_name, theme=None):
     """Conflicto de precedencia para este nombre (y su simbólico), o None.
 
-    Hay conflicto cuando un tema *anterior* a hicolor ya pinta ese nombre: lo
+    Hay conflicto cuando un tema *anterior* a hicolor ya incluye ese nombre: lo
     que se instale en hicolor no se verá mientras ese tema esté activo.
     """
     hits = {}
