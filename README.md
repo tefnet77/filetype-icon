@@ -57,6 +57,7 @@ bibliotecas.
 | GTK | 4.10 | `Gtk.FileDialog` |
 | libadwaita | 1.5 | `Adw.AlertDialog`, `Adw.PreferencesDialog`, `Adw.AboutDialog` |
 | PyGObject (`python3-gi`) | 3.42 | |
+| PyGObject-cairo (`python3-gi-cairo`) | 3.42 | dibujar el SVG con cairo |
 | librsvg (`gi.repository.Rsvg`) | 2.40 | rasterizar a PNG |
 | pycairo | 1.20 | dibujo a PNG |
 | Nemo | 5.x | opcional: solo la acción del menú contextual |
@@ -87,7 +88,7 @@ El AppImage **no incluye** Python ni GTK: usa los del sistema. Necesitas los
 paquetes de la tabla anterior. En Debian/Ubuntu/Mint:
 
 ```sh
-sudo apt install python3-gi python3-cairo gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-rsvg-2.0
+sudo apt install python3-gi python3-gi-cairo python3-cairo gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-rsvg-2.0
 ```
 
 Si falta algo, el AppImage lo dice al arrancar en vez de fallar en silencio.

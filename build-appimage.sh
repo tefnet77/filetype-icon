@@ -25,11 +25,12 @@ for mod in gi cairo; do
         exit 1
     }
 done
-"$PYTHON" - <<'PY' || { echo "Faltan GTK4 / libadwaita / librsvg" >&2; exit 1; }
+"$PYTHON" - <<'PY' || { echo "Faltan GTK4 / libadwaita / librsvg / python3-gi-cairo" >&2; exit 1; }
 import gi
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 gi.require_version("Rsvg", "2.0")
+gi.require_foreign("cairo")
 from gi.repository import Adw, Gtk, Rsvg  # noqa: F401
 PY
 
@@ -81,14 +82,15 @@ import gi
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 gi.require_version("Rsvg", "2.0")
+gi.require_foreign("cairo")
 from gi.repository import Adw, Gtk, Rsvg  # noqa: F401
 import cairo  # noqa: F401
 PY
 then
-    MENSAJE="Cambiar icono necesita Python 3 con PyGObject, GTK4, libadwaita y librsvg.
+    MENSAJE="Cambiar icono necesita Python 3 con PyGObject, GTK4, libadwaita, librsvg y soporte cairo para PyGObject.
 
 En Debian/Ubuntu/Mint:
-  sudo apt install python3-gi python3-cairo gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-rsvg-2.0
+  sudo apt install python3-gi python3-gi-cairo python3-cairo gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-rsvg-2.0
 
 En Fedora:
   sudo dnf install python3-gobject python3-cairo gtk4 libadwaita librsvg2

@@ -100,7 +100,7 @@ lanzador, igual que hace `install.sh`.
 ### Debian / Ubuntu / Linux Mint
 
 ```sh
-sudo apt install python3 python3-gi python3-cairo \
+sudo apt install python3 python3-gi python3-gi-cairo python3-cairo \
                  gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-rsvg-2.0
 ```
 
