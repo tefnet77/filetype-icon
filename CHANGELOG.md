@@ -3,6 +3,26 @@
 Todas las fechas en formato AAAA-MM-DD. El proyecto sigue versionado
 semántico (`MAYOR.MENOR.PARCHE`).
 
+## 0.2.0 — 2026-11-29
+
+### Añadido
+
+- **Traducciones**: la interfaz, los avisos y la línea de comandos se traducen
+  según el idioma del sistema (`LANGUAGE`, `LC_ALL`, `LC_MESSAGES`, `LANG`).
+  Catálogos en inglés, francés, alemán, portugués e italiano (gettext, en
+  `po/` y `locale/`). Sin catálogo para el idioma pedido se queda el español,
+  que es el idioma original.
+- La búsqueda en línea muestra de quién son los iconos: título «Buscar iconos
+  en uxwing.com», enlace «Buscando en uxwing.com» siempre visible y pie con la
+  licencia, ambos clicables.
+- `build-appimage.sh` e `install.sh` copian los catálogos de idioma.
+
+### Cambiado
+
+- Mensajes de error y avisos (`core`, `mimedb`, `svgicon`, `online`) pasan por
+  gettext: antes eran cadenas fijas en español.
+- Contador de resultados con plural real («1 icono encontrado» / «2 iconos…»).
+
 ## 0.1.0 — 2026-11-28
 
 Primera versión publicada.

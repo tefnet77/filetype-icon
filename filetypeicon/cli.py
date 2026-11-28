@@ -4,32 +4,36 @@ import argparse
 import json
 import sys
 
-from . import __version__, core, mimedb, paths, svgicon
+from . import __version__, core, i18n, mimedb, paths, svgicon
+from .i18n import _
 
 
 def main(argv=None):
+    i18n.setup()
     parser = argparse.ArgumentParser(
         prog="filetype-icon",
-        description="Cambia el icono de todos los archivos de una extensión.")
-    parser.add_argument("files", nargs="*", help="archivos seleccionados en Nemo")
+        description=_("Cambia el icono de todos los archivos de una extensión."))
+    parser.add_argument("files", nargs="*",
+                        help=_("archivos seleccionados en Nemo"))
     parser.add_argument("--apply-ext", metavar="EXT",
-                        help="aplica el SVG sin abrir la interfaz")
-    parser.add_argument("--svg", metavar="PATH", help="icono SVG a instalar")
-    parser.add_argument("--restore", metavar="EXT", help="restaura el icono original")
+                        help=_("aplica el SVG sin abrir la interfaz"))
+    parser.add_argument("--svg", metavar="PATH", help=_("icono SVG a instalar"))
+    parser.add_argument("--restore", metavar="EXT",
+                        help=_("restaura el icono original"))
     parser.add_argument("--list", action="store_true",
-                        help="lista las extensiones con icono personalizado")
+                        help=_("lista las extensiones con icono personalizado"))
     parser.add_argument("--plan", metavar="EXT",
-                        help="muestra el tipo MIME y el destino sin tocar nada")
+                        help=_("muestra el tipo MIME y el destino sin tocar nada"))
     parser.add_argument("--no-png", action="store_true",
-                        help="no generar PNG (solo SVG)")
+                        help=_("no generar PNG (solo SVG)"))
     parser.add_argument("--no-thumbs", action="store_true",
-                        help="no borrar miniaturas")
+                        help=_("no borrar miniaturas"))
     parser.add_argument("--theme", choices=("keep", "overwrite"), default="keep",
-                        help="qué hacer si el tema activo ya tiene ese icono: "
-                             "keep = instalar en hicolor (puede no verse), "
-                             "overwrite = sobrescribirlo también en el tema")
+                        help=_("qué hacer si el tema activo ya tiene ese icono: "
+                               "keep = instalar en hicolor (puede no verse), "
+                               "overwrite = sobrescribirlo también en el tema"))
     parser.add_argument("--prefs", action="store_true",
-                        help="abrir las preferencias")
+                        help=_("abrir las preferencias"))
     parser.add_argument("--version", action="version", version=__version__)
     args = parser.parse_args(argv)
 
@@ -64,13 +68,13 @@ def main(argv=None):
             print(json.dumps(core.restore_ext(args.restore), indent=2,
                              ensure_ascii=False))
         except core.ApplyError as exc:
-            print(f"Error: {exc}", file=sys.stderr)
+            print(_("Error: {error}").format(error=exc), file=sys.stderr)
             return 1
         return 0
 
     if args.apply_ext:
         if not args.svg:
-            print("Falta --svg PATH", file=sys.stderr)
+            print(_("Falta --svg PATH"), file=sys.stderr)
             return 2
         try:
             result = core.apply_to_ext(
@@ -79,7 +83,7 @@ def main(argv=None):
                 clear_thumbs=not args.no_thumbs,
                 theme_mode=args.theme)
         except core.ApplyError as exc:
-            print(f"Error: {exc}", file=sys.stderr)
+            print(_("Error: {error}").format(error=exc), file=sys.stderr)
             return 1
         print(json.dumps(result, indent=2, ensure_ascii=False))
         return 0
@@ -87,7 +91,6 @@ def main(argv=None):
     from .ui import App
     app = App(files=args.files, open_prefs=args.prefs, svg=args.svg)
     return app.run([sys.argv[0]])
-
 
 
 if __name__ == "__main__":

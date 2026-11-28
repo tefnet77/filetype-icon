@@ -11,7 +11,8 @@ import gi
 gi.require_version("Rsvg", "2.0")
 from gi.repository import Rsvg  # noqa: E402
 
-from . import paths  # noqa: E402
+from . import paths
+from .i18n import _  # noqa: E402
 
 SIZES = (16, 24, 32, 48, 64, 128, 256)
 
@@ -30,21 +31,21 @@ def normalize(data):
     genérico en silencio; aquí se convierte antes de instalarlo.
     """
     if not data or not data.strip():
-        raise SvgError("El archivo está vacío.")
+        raise SvgError(_("El archivo está vacío."))
     text = None
     if data[:2] in (b"\xff\xfe", b"\xfe\xff"):
         try:
             text = data.decode("utf-16")
         except UnicodeDecodeError as exc:
-            raise SvgError(f"UTF-16 ilegible: {exc}") from exc
+            raise SvgError(_("UTF-16 ilegible: {error}").format(error=exc)) from exc
     else:
         try:
             text = data.decode("utf-8-sig")
-        except UnicodeDecodeError as exc:
-            raise SvgError("El archivo no está en UTF-8 ni en UTF-16.") from exc
+        except UnicodeDecodeError:
+            raise SvgError(_("El archivo no está en UTF-8 ni en UTF-16."))
     text = text.lstrip("\ufeff \t\r\n")
     if not text.startswith("<"):
-        raise SvgError("El archivo no parece un SVG (no empieza por «<»).")
+        raise SvgError(_("El archivo no parece un SVG (no empieza por «<»)."))
     return text.encode("utf-8")
 
 
@@ -52,10 +53,10 @@ def _check_root(svg_bytes):
     try:
         root = ET.fromstring(svg_bytes)
     except ET.ParseError as exc:
-        raise SvgError(f"XML mal formado: {exc}") from exc
+        raise SvgError(_("XML mal formado: {error}").format(error=exc)) from exc
     tag = root.tag.rsplit("}", 1)[-1]
     if tag.lower() != "svg":
-        raise SvgError(f"El elemento raíz es «{tag}», no «svg».")
+        raise SvgError(_("El elemento raíz es «{tag}», no «svg».").format(tag=tag))
 
 
 def render(svg_bytes, size):
@@ -68,7 +69,8 @@ def render(svg_bytes, size):
         rect.width = rect.height = float(size)
         handle.render_document(context, rect)
     except Exception as exc:  # GLib.Error y compañía
-        raise SvgError(f"librsvg no puede dibujar este SVG: {exc}") from exc
+        raise SvgError(_("librsvg no puede dibujar este SVG: {error}").format(
+            error=exc)) from exc
     surface.flush()
     return surface
 
@@ -94,9 +96,9 @@ def validate(data):
     for size in (256, 48, 16):
         surface = render(svg, size)
         if coverage(surface) == 0:
-            raise SvgError(
-                f"El SVG se puede leer pero no dibuja nada a {size}px "
-                "(¿todo transparente o fuera del viewBox?).")
+            raise SvgError(_(
+                "El SVG se puede leer pero no dibuja nada a {size}px "
+                "(¿todo transparente o fuera del viewBox?).").format(size=size))
     return svg
 
 

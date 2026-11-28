@@ -13,6 +13,7 @@ import time
 import xml.etree.ElementTree as ET
 
 from . import mimedb, paths, svgicon
+from .i18n import _
 
 XML_LANG = "{http://www.w3.org/XML/1998/namespace}lang"
 NS = mimedb.NS
@@ -68,10 +69,10 @@ def update_mime_database():
         result = subprocess.run(["update-mime-database", directory],
                                 capture_output=True, text=True, timeout=120)
     except FileNotFoundError as exc:
-        raise ApplyError("No está instalado «update-mime-database».") from exc
+        raise ApplyError(_("No está instalado «update-mime-database».")) from exc
     if result.returncode != 0:
-        raise ApplyError("update-mime-database falló: "
-                         + (result.stderr or result.stdout).strip())
+        raise ApplyError(_("update-mime-database falló: {error}").format(
+            error=(result.stderr or result.stdout).strip()))
     mimedb.invalidate()
 
 
@@ -241,7 +242,8 @@ def write_package(plan):
                 node = child
                 break
         if node is None:
-            raise ApplyError(f"El paquete {existing} no define «{target}».")
+            raise ApplyError(_("El paquete {package} no define «{type}».").format(
+                package=existing, type=target))
         for child in list(node):
             if _local_name(child) == "generic-icon":
                 node.remove(child)
@@ -321,18 +323,19 @@ def apply_to_ext(ext, svg_path, files=(), generate_pngs=None,
     """
     ext = ext.strip().lstrip(".").lower()
     if not ext or "/" in ext:
-        raise ApplyError(f"Extensión no válida: «{ext}».")
+        raise ApplyError(_("Extensión no válida: «{ext}».").format(ext=ext))
     plan = mimedb.plan_for_ext(ext)
 
     try:
         with open(svg_path, "rb") as fh:
             raw = fh.read()
     except OSError as exc:
-        raise ApplyError(f"No se puede leer {svg_path}: {exc}") from exc
+        raise ApplyError(_("No se puede leer {path}: {error}").format(
+            path=svg_path, error=exc)) from exc
     try:
         svg = svgicon.validate(raw)
     except svgicon.SvgError as exc:
-        raise ApplyError(f"SVG no válido: {exc}") from exc
+        raise ApplyError(_("SVG no válido: {error}").format(error=exc)) from exc
 
     conflict = svgicon.theme_conflict(plan.icon_name)
     overwrite_theme = (str(theme_mode).lower() in ("overwrite", "theme", "both")
@@ -395,14 +398,16 @@ def apply_to_ext(ext, svg_path, files=(), generate_pngs=None,
     observed = _verify_type(ext)
     warnings = list(plan.warnings)
     if conflict and not overwrite_theme:
-        warnings.append(
-            f"El tema «{conflict['active']}» ya pinta un icono para "
-            f"«{plan.icon_name}» (vía {', '.join(conflict['providers'])}); el "
-            "instalado no se verá mientras ese tema esté activo.")
+        warnings.append(_(
+            "El tema «{theme}» ya pinta un icono para «{icon}» (vía "
+            "{providers}); el instalado no se verá mientras ese tema esté "
+            "activo.").format(theme=conflict["active"], icon=plan.icon_name,
+                              providers=", ".join(conflict["providers"])))
     if observed and observed != plan.target_mime:
-        warnings.append(
-            f"El sistema sigue viendo «{observed}» para .{ext}; puede hacer falta "
-            "reiniciar Nemo o volver a iniciar sesión.")
+        warnings.append(_(
+            "El sistema sigue viendo «{type}» para .{ext}; puede hacer falta "
+            "reiniciar Nemo o volver a iniciar sesión.").format(
+                type=observed, ext=ext))
 
     return {
         "ok": True,
@@ -466,7 +471,8 @@ def restore_ext(ext):
     manifest = _load_manifest()
     entry = manifest["entries"].get(ext)
     if not entry:
-        raise ApplyError(f"«.{ext}» no tiene un icono instalado por esta aplicación.")
+        raise ApplyError(_("«.{ext}» no tiene un icono instalado por esta "
+                           "aplicación.").format(ext=ext))
 
     removed = svgicon.remove(entry["icon_name"])
     theme_info = entry.get("theme") or {}

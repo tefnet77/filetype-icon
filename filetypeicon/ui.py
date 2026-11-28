@@ -15,6 +15,9 @@ from gi.repository import (Adw, Gdk, GdkPixbuf, Gio, GLib, Graphene, Gtk,  # noq
                            Pango)
 
 from . import __version__, config, core, mimedb, online, paths, svgicon  # noqa: E402
+from .i18n import _, ngettext  # noqa: E402
+
+UXWING_URL = online.BASE
 
 CSS = """
 .dim { opacity: 0.7; font-size: 0.85em; }
@@ -81,7 +84,7 @@ class OnlineDialog(Adw.Dialog):
 
     def __init__(self, term, on_pick):
         super().__init__()
-        self.set_title("Buscar iconos en línea")
+        self.set_title(_("Buscar iconos en uxwing.com"))
         self.set_content_width(760)
         self.set_content_height(600)
         self.on_pick = on_pick
@@ -97,18 +100,27 @@ class OnlineDialog(Adw.Dialog):
         search_box.set_margin_start(12)
         search_box.set_margin_end(12)
         self.entry = Gtk.SearchEntry(
-            placeholder_text="Buscar en uxwing.com (p. ej. stl)")
+            placeholder_text=_("Buscar en uxwing.com (p. ej. stl)"))
         self.entry.set_hexpand(True)
         self.entry.set_text(self._term)
         self.entry.connect("activate", lambda *_: self.start_search())
-        button = Gtk.Button(label="Buscar")
+        button = Gtk.Button(label=_("Buscar"))
         button.add_css_class("suggested-action")
         button.connect("clicked", lambda *_: self.start_search())
         search_box.append(self.entry)
         search_box.append(button)
         content.append(search_box)
 
-        self.status = Gtk.Label(label="Escribe un término y pulsa Buscar.",
+        # Crédito visible de la fuente: de dónde salen los iconos.
+        credit = Gtk.LinkButton.new_with_label(UXWING_URL,
+                                               _("Buscando en uxwing.com"))
+        credit.add_css_class("dim")
+        credit.set_halign(Gtk.Align.START)
+        credit.set_margin_start(8)
+        credit.set_tooltip_text(_("Abrir uxwing.com en el navegador"))
+        content.append(credit)
+
+        self.status = Gtk.Label(label=_("Escribe un término y pulsa Buscar."),
                                 xalign=0)
         self.status.add_css_class("dim")
         self.status.set_margin_start(12)
@@ -127,9 +139,11 @@ class OnlineDialog(Adw.Dialog):
         scroller.set_vexpand(True)
         content.append(scroller)
 
-        footer = Gtk.Label(label="Iconos de uxwing.com · revisa su licencia", xalign=0)
+        footer = Gtk.LinkButton.new_with_label(
+            UXWING_URL, _("Iconos de uxwing.com · revisa su licencia"))
         footer.add_css_class("dim")
-        footer.set_margin_start(12)
+        footer.set_halign(Gtk.Align.START)
+        footer.set_margin_start(8)
         footer.set_margin_bottom(6)
         content.append(footer)
 
@@ -149,10 +163,10 @@ class OnlineDialog(Adw.Dialog):
     def start_search(self):
         term = self.entry.get_text().strip()
         if not term:
-            self.status.set_text("Escribe qué buscar.")
+            self.status.set_text(_("Escribe qué buscar."))
             return
         self._clear_results()
-        self.status.set_text(f"Buscando «{term}» en uxwing.com…")
+        self.status.set_text(_("Buscando «{term}» en uxwing.com…").format(term=term))
         self._spinner.start()
         self._spinner.set_visible(True)
         threading.Thread(target=self._search_worker, args=(term,),
@@ -168,13 +182,16 @@ class OnlineDialog(Adw.Dialog):
             GLib.idle_add(self._show_error, str(exc))
             return
         except Exception as exc:  # red rota, DNS, TLS…
-            GLib.idle_add(self._show_error, f"Error de red: {exc}")
+            GLib.idle_add(self._show_error,
+                          _("Error de red: {error}").format(error=exc))
             return
         GLib.idle_add(self._show_results, items)
 
     def _set_progress(self, done, total):
         if self._alive:
-            self.status.set_text(f"Descargando iconos… {done}/{total}")
+            self.status.set_text(_("Descargando iconos de uxwing.com… "
+                                   "{done}/{total}").format(done=done,
+                                                            total=total))
         return False
 
     def _show_error(self, message):
@@ -188,9 +205,12 @@ class OnlineDialog(Adw.Dialog):
         self._spinner.stop()
         self._spinner.set_visible(False)
         if not items:
-            self.status.set_text("Sin resultados con icono descargable.")
+            self.status.set_text(_("Sin resultados con icono descargable."))
             return False
-        self.status.set_text(f"{len(items)} iconos encontrados. Elige uno.")
+        self.status.set_text(ngettext(
+            "{count} icono encontrado. Elige uno.",
+            "{count} iconos encontrados. Elige uno.", len(items)
+        ).format(count=len(items)))
         for index, item in enumerate(items):
             self.grid.attach(self._make_tile(item), index % 6, index // 6, 1, 1)
         return False
@@ -231,7 +251,7 @@ class OnlineDialog(Adw.Dialog):
         try:
             data = svgicon.validate(item["data"])
         except svgicon.SvgError as exc:
-            self.status.set_text(f"Ese SVG no vale: {exc}")
+            self.status.set_text(_("Ese SVG no vale: {error}").format(error=exc))
             return
         self._alive = False
         self.on_pick(data, item["title"], item["page"])
@@ -247,7 +267,7 @@ class OnlineDialog(Adw.Dialog):
 
 class Window(Adw.ApplicationWindow):
     def __init__(self, app, files=(), svg=None):
-        super().__init__(application=app, title="Cambiar icono")
+        super().__init__(application=app, title=_("Cambiar icono"))
         self.set_default_size(600, -1)
         # Sin botón de maximizar: es una utilidad compacta.
         self.set_resizable(False)
@@ -255,7 +275,7 @@ class Window(Adw.ApplicationWindow):
         self.exts = []            # orden de aparición
         self.svg_path = None
         self.svg_bytes = None
-        self.svg_subtitle = "SVG local, 16–256 px"
+        self.svg_subtitle = _("SVG local, 16–256 px")
         self.theme_choices = {}   # ext -> "keep" | "overwrite"
         self.theme_conflicts = {} # ext -> datos del conflicto con el tema
         self._answered = set()    # extensiones ya preguntadas en esta ventana
@@ -270,18 +290,18 @@ class Window(Adw.ApplicationWindow):
         # Solo cerrar: sin maximizar (la ventana no es redimensionable) ni
         # minimizar, que en una utilidad de un solo uso no aportan nada.
         header.set_decoration_layout(":close")
-        title = Adw.WindowTitle(title="Cambiar icono",
-                                subtitle="Icono por extensión de archivo")
+        title = Adw.WindowTitle(title=_("Cambiar icono"),
+                                subtitle=_("Icono por extensión de archivo"))
         header.set_title_widget(title)
 
-        open_button = Gtk.Button(label="Abrir SVG")
+        open_button = Gtk.Button(label=_("Abrir SVG"))
         open_button.add_css_class("flat")
         open_button.connect("clicked", lambda *_: self.choose_svg())
         header.pack_start(open_button)
 
         menu = Gio.Menu()
-        menu.append("Preferencias", "app.preferences")
-        menu.append("Acerca de", "app.about")
+        menu.append(_("Preferencias"), "app.preferences")
+        menu.append(_("Acerca de"), "app.about")
         menu_button = Gtk.MenuButton(icon_name="open-menu-symbolic", menu_model=menu)
         header.pack_end(menu_button)
         toolbar.add_top_bar(header)
@@ -322,37 +342,37 @@ class Window(Adw.ApplicationWindow):
     # ------------------------------------------------------------------ UI --
     def _build_selection_group(self):
         self.selection_group = Adw.PreferencesGroup(
-            title="Ficheros seleccionados",
-            description="Se cambiará el icono de todos los archivos con la misma extensión.")
+            title=_("Ficheros seleccionados"),
+            description=_("Se cambiará el icono de todos los archivos con la misma extensión."))
         self.page.add(self.selection_group)
 
-        self.ext_entry = Gtk.Entry(placeholder_text="extensión (sin punto)")
+        self.ext_entry = Gtk.Entry(placeholder_text=_("extensión (sin punto)"))
         self.ext_entry.set_width_chars(12)
         add_button = Gtk.Button(icon_name="list-add-symbolic")
         add_button.add_css_class("flat")
-        add_button.set_tooltip_text("Añadir extensión")
+        add_button.set_tooltip_text(_("Añadir extensión"))
         add_button.connect("clicked", lambda *_: self._add_from_entry())
         self.ext_entry.connect("activate", lambda *_: self._add_from_entry())
         box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
         box.append(self.ext_entry)
         box.append(add_button)
-        row = Adw.ActionRow(title="Añadir extensión")
+        row = Adw.ActionRow(title=_("Añadir extensión"))
         row.add_suffix(box)
         row.set_activatable(False)
         self.add_row = row
         self.selection_group.add(row)
 
     def _build_icon_group(self):
-        group = Adw.PreferencesGroup(title="Icono")
+        group = Adw.PreferencesGroup(title=_("Icono"))
         self.page.add(group)
 
-        self.svg_row = Adw.ActionRow(title="Sin icono elegido",
-                                     subtitle="SVG local, 16–256 px")
-        online_button = Gtk.Button(label="Buscar en línea")
+        self.svg_row = Adw.ActionRow(title=_("Sin icono elegido"),
+                                     subtitle=_("SVG local, 16–256 px"))
+        online_button = Gtk.Button(label=_("Buscar en línea"))
         online_button.set_valign(Gtk.Align.CENTER)
-        online_button.set_tooltip_text("Buscar iconos en uxwing.com")
+        online_button.set_tooltip_text(_("Buscar iconos en uxwing.com"))
         online_button.connect("clicked", lambda *_: self.open_online())
-        choose = Gtk.Button(label="Elegir SVG…")
+        choose = Gtk.Button(label=_("Elegir SVG…"))
         choose.set_valign(Gtk.Align.CENTER)
         choose.connect("clicked", lambda *_: self.choose_svg())
         buttons = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
@@ -377,7 +397,7 @@ class Window(Adw.ApplicationWindow):
         apply_box.set_margin_bottom(6)
         apply_box.set_margin_start(6)
         apply_box.set_margin_end(6)
-        self.apply_button = Gtk.Button(label="Aplicar")
+        self.apply_button = Gtk.Button(label=_("Aplicar"))
         self.apply_button.add_css_class("suggested-action")
         self.apply_button.set_hexpand(True)
         self.apply_button.set_sensitive(False)
@@ -387,10 +407,10 @@ class Window(Adw.ApplicationWindow):
 
     def _build_installed_group(self):
         self.installed_group = Adw.PreferencesGroup(
-            title="Iconos personalizados",
-            description="Extensiones con icono aplicado por esta aplicación.")
+            title=_("Iconos personalizados"),
+            description=_("Extensiones con icono aplicado por esta aplicación."))
         self.page.add(self.installed_group)
-        self.installed_empty = Gtk.Label(label="Ninguno todavía.")
+        self.installed_empty = Gtk.Label(label=_("Ninguno todavía."))
         self.installed_empty.add_css_class("dim")
         self.installed_empty.set_margin_top(6)
         self.installed_empty.set_margin_bottom(6)
@@ -417,7 +437,7 @@ class Window(Adw.ApplicationWindow):
         if not ext:
             return
         if not all(ch.isalnum() or ch in "+_-" for ch in ext):
-            self.notify_banner("Extensión no válida.", error=True)
+            self.notify_banner(_("Extensión no válida."), error=True)
             return
         if ext not in self.exts:
             self.exts.append(ext)
@@ -445,7 +465,7 @@ class Window(Adw.ApplicationWindow):
                 remove = Gtk.Button(icon_name="window-close-symbolic")
                 remove.add_css_class("flat")
                 remove.set_valign(Gtk.Align.CENTER)
-                remove.set_tooltip_text("Quitar de la selección")
+                remove.set_tooltip_text(_("Quitar de la selección"))
                 remove.connect("clicked", lambda _b, e=ext: self.remove_ext(e))
                 row.add_suffix(remove)
             self.selection_group.add(row)
@@ -500,7 +520,7 @@ class Window(Adw.ApplicationWindow):
             return False
         self.svg_path = None
         self.svg_bytes = svg_bytes
-        self.svg_subtitle = subtitle or "SVG en línea"
+        self.svg_subtitle = subtitle or _("SVG en línea")
         self.svg_row.set_title(label)
         self.preview.set_texture(texture_from_svg(svg_bytes, 128))
         self.preview_box.set_visible(True)
@@ -533,21 +553,27 @@ class Window(Adw.ApplicationWindow):
 
     def _ask_theme_overwrite(self, exts):
         datos = [self.theme_conflicts[e] for e in exts]
-        activo = datos[0].get("active") or "el tema activo"
+        activo = datos[0].get("active") or _("el tema activo")
         proveedores = sorted({p for d in datos for p in d["providers"]})
         simbolico = any(d["symbolic"] for d in datos)
         nombres = ", ".join("." + e for e in exts)
-        cuerpo = (
-            f"El tema «{activo}» ya pinta ese icono"
-            + (f" (vía {', '.join(proveedores)})" if proveedores else "")
-            + ", así que lo que instales en hicolor no se verá.\n\n"
-            "Puedes sobrescribirlo en tu copia del tema"
-            + (" junto con su variante simbólica" if simbolico else "")
-            + ", o instalarlo igualmente aunque no se vea con este tema.")
+        cuerpo = _(
+            "El tema «{theme}» ya pinta ese icono (vía {providers}), así que lo "
+            "que instales en hicolor no se verá."
+        ).format(theme=activo, providers=", ".join(proveedores) or "—")
+        cuerpo += "\n\n"
+        if simbolico:
+            cuerpo += _("Puedes sobrescribirlo en tu copia del tema, junto con su "
+                        "variante simbólica, o instalarlo igualmente aunque no se "
+                        "vea con este tema.")
+        else:
+            cuerpo += _("Puedes sobrescribirlo en tu copia del tema o instalarlo "
+                        "igualmente aunque no se vea con este tema.")
         dialog = Adw.AlertDialog(
-            heading=f"El tema ya tiene icono para {nombres}", body=cuerpo)
-        dialog.add_response("keep", "Instalar sin cambiar el tema")
-        dialog.add_response("overwrite", "Sobrescribir en el tema")
+            heading=_("El tema ya tiene icono para {names}").format(names=nombres),
+            body=cuerpo)
+        dialog.add_response("keep", _("Instalar sin cambiar el tema"))
+        dialog.add_response("overwrite", _("Sobrescribir en el tema"))
         dialog.set_response_appearance("overwrite",
                                        Adw.ResponseAppearance.SUGGESTED)
         dialog.set_default_response("overwrite")
@@ -628,11 +654,11 @@ class Window(Adw.ApplicationWindow):
         aplicadas = ", ".join(f".{r.get('ext', '?')}" for r in out["results"])
         ocultas = [r for r in out["results"] if r.get("visible") is False]
         if ocultas:
-            tema = (ocultas[0].get("theme") or {}).get("active") or "el tema"
-            self._flash(f"Icono aplicado a {aplicadas}, pero no se verá con "
-                        f"«{tema}».")
+            tema = (ocultas[0].get("theme") or {}).get("active") or _("el tema")
+            self._flash(_("Icono aplicado a {exts}, pero no se verá con "
+                          "«{theme}».").format(exts=aplicadas, theme=tema))
         else:
-            self._flash(f"Icono aplicado a {aplicadas}.")
+            self._flash(_("Icono aplicado a {exts}.").format(exts=aplicadas))
 
     def notify_banner(self, text, error=False):
         self._flash_token += 1          # anula el auto-ocultado de _flash()
@@ -678,7 +704,7 @@ class Window(Adw.ApplicationWindow):
                     image = Gtk.Image(paintable=texture)
                     image.set_pixel_size(24)
                     row.add_prefix(image)
-            restore = Gtk.Button(label="Restaurar")
+            restore = Gtk.Button(label=_("Restaurar"))
             restore.set_valign(Gtk.Align.CENTER)
             restore.connect("clicked", lambda _b, e=entry["ext"]: self.confirm_restore(e))
             row.add_suffix(restore)
@@ -688,11 +714,11 @@ class Window(Adw.ApplicationWindow):
     def confirm_restore(self, ext):
         dialog = Adw.MessageDialog(
             transient_for=self,
-            heading=f"¿Restaurar el icono de .{ext}?",
-            body="Se eliminarán los iconos instalados y el tipo volverá al icono "
-                 "genérico del sistema.")
-        dialog.add_response("cancel", "Cancelar")
-        dialog.add_response("restore", "Restaurar")
+            heading=_("¿Restaurar el icono de .{ext}?").format(ext=ext),
+            body=_("Se eliminarán los iconos instalados y el tipo volverá al "
+                   "icono genérico del sistema."))
+        dialog.add_response("cancel", _("Cancelar"))
+        dialog.add_response("restore", _("Restaurar"))
         dialog.set_response_appearance("restore", Adw.ResponseAppearance.DESTRUCTIVE)
         dialog.set_default_response("cancel")
         dialog.set_close_response("cancel")
@@ -718,7 +744,7 @@ class Window(Adw.ApplicationWindow):
             if self.selection_locked:
                 self.close()
             else:
-                self._flash(f"Icono de .{ext} restaurado.")
+                self._flash(_("Icono de .{ext} restaurado.").format(ext=ext))
 
         dialog.connect("response", done)
         dialog.present()
@@ -771,20 +797,21 @@ class App(Adw.Application):
         window = self.get_active_window()
         dialog = Adw.PreferencesDialog()
         page = Adw.PreferencesPage()
-        group = Adw.PreferencesGroup(title="Después de aplicar")
+        group = Adw.PreferencesGroup(title=_("Después de aplicar"))
         dialog.add(page)
 
         restart = Adw.SwitchRow(
-            title="Reiniciar Nemo automáticamente",
-            subtitle="Cierra las ventanas de Nemo y relanza el escritorio al "
-                     "aplicar o restaurar, para que el cambio se vea al instante.")
+            title=_("Reiniciar Nemo automáticamente"),
+            subtitle=_("Cierra las ventanas de Nemo y relanza el escritorio al "
+                       "aplicar o restaurar, para que el cambio se vea al "
+                       "instante."))
         generate = Adw.SwitchRow(
-            title="Generar imágenes PNG",
-            subtitle="Crea los tamaños 16–256 px; sin ellas el SVG se ve peor "
-                     "y puede quedar tapado por un PNG antiguo.")
+            title=_("Generar imágenes PNG"),
+            subtitle=_("Crea los tamaños 16–256 px; sin ellas el SVG se ve peor "
+                       "y puede quedar tapado por un PNG antiguo."))
         thumbs = Adw.SwitchRow(
-            title="Borrar miniaturas de los ficheros seleccionados",
-            subtitle="Si no, se sigue viendo la miniatura y no el icono nuevo.")
+            title=_("Borrar miniaturas de los ficheros seleccionados"),
+            subtitle=_("Si no, se sigue viendo la miniatura y no el icono nuevo."))
 
         for row, key in ((restart, "restart_nemo"), (generate, "generate_pngs"),
                          (thumbs, "clear_thumbnails")):
@@ -798,13 +825,14 @@ class App(Adw.Application):
 
     def show_about(self):
         dialog = Adw.AboutDialog(
-            application_name="Cambiar icono",
+            application_name=_("Cambiar icono"),
             application_icon="preferences-desktop-icons",
             version=__version__,
-            developer_name="the author",
-            comments="Aplica un icono SVG a todos los archivos de una extensión "
-                     "creando el paquete MIME de usuario correspondiente.",
-            developers=["the author"],
+            developer_name=_("the author"),
+            comments=_("Aplica un icono SVG a todos los archivos de una "
+                       "extensión creando el paquete MIME de usuario "
+                       "correspondiente."),
+            developers=[_("the author")],
             license_type=Gtk.License.MIT_X11,
         )
         dialog.present(self.get_active_window())

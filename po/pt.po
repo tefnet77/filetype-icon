@@ -1,0 +1,295 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: filetype-icon 0.2.0\n"
+"Language: pt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Cambia el icono de todos los archivos de una extensión."
+msgstr "Muda o ícone de todos os ficheiros de uma extensão."
+
+msgid "archivos seleccionados en Nemo"
+msgstr "ficheiros selecionados no Nemo"
+
+msgid "aplica el SVG sin abrir la interfaz"
+msgstr "aplica o SVG sem abrir a interface"
+
+msgid "icono SVG a instalar"
+msgstr "ícone SVG a instalar"
+
+msgid "restaura el icono original"
+msgstr "restaura o ícone original"
+
+msgid "lista las extensiones con icono personalizado"
+msgstr "lista as extensões com ícone personalizado"
+
+msgid "muestra el tipo MIME y el destino sin tocar nada"
+msgstr "mostra o tipo MIME e o destino sem alterar nada"
+
+msgid "no generar PNG (solo SVG)"
+msgstr "não gerar PNG (só SVG)"
+
+msgid "no borrar miniaturas"
+msgstr "não apagar miniaturas"
+
+msgid "qué hacer si el tema activo ya tiene ese icono: keep = instalar en hicolor (puede no verse), overwrite = sobrescribirlo también en el tema"
+msgstr "o que fazer se o tema ativo já tem esse ícone: keep = instalar em hicolor (pode não aparecer), overwrite = substituí-lo também no tema"
+
+msgid "abrir las preferencias"
+msgstr "abrir as preferências"
+
+msgid "Error: {error}"
+msgstr "Erro: {error}"
+
+msgid "Falta --svg PATH"
+msgstr "Falta --svg PATH"
+
+msgid "No está instalado «update-mime-database»."
+msgstr "O «update-mime-database» não está instalado."
+
+msgid "update-mime-database falló: {error}"
+msgstr "update-mime-database falhou: {error}"
+
+msgid "El paquete {package} no define «{type}»."
+msgstr "O pacote {package} não define «{type}»."
+
+msgid "Extensión no válida: «{ext}»."
+msgstr "Extensão inválida: «{ext}»."
+
+msgid "No se puede leer {path}: {error}"
+msgstr "Não é possível ler {path}: {error}"
+
+msgid "SVG no válido: {error}"
+msgstr "SVG inválido: {error}"
+
+msgid "El tema «{theme}» ya pinta un icono para «{icon}» (vía {providers}); el instalado no se verá mientras ese tema esté activo."
+msgstr "O tema «{theme}» já desenha um ícone para «{icon}» (via {providers}); o instalado não será visível enquanto esse tema estiver ativo."
+
+msgid "El sistema sigue viendo «{type}» para .{ext}; puede hacer falta reiniciar Nemo o volver a iniciar sesión."
+msgstr "O sistema continua a ver «{type}» para .{ext}; pode ser preciso reiniciar o Nemo ou voltar a iniciar sessão."
+
+msgid "«.{ext}» no tiene un icono instalado por esta aplicación."
+msgstr "«.{ext}» não tem um ícone instalado por esta aplicação."
+
+msgid "«.{ext}» no tiene un tipo de archivo propio. Se creará el tipo «{target}» solo para esta extensión."
+msgstr "«.{ext}» não tem um tipo de ficheiro próprio. O tipo «{target}» será criado só para esta extensão."
+
+msgid "El tipo «{mime}» también lo usan: {others}. Para no tocarlas se creará el tipo «{target}» solo para «.{ext}»."
+msgstr "O tipo «{mime}» também é usado por: {others}. Para não os alterar, o tipo «{target}» será criado só para «.{ext}»."
+
+msgid "Al cambiar el tipo de archivo, el doble clic puede dejar de abrir el programa habitual en algunos casos; el programa predeterminado se hereda del tipo original cuando es posible."
+msgstr "Ao mudar o tipo de ficheiro, o duplo clique pode deixar de abrir o programa habitual em alguns casos; quando possível, o programa predefinido é herdado do tipo original."
+
+msgid "Icono"
+msgstr "Ícone"
+
+msgid "Respuesta demasiado grande ({url})."
+msgstr "Resposta demasiado grande ({url})."
+
+msgid "No se pudo buscar en uxwing.com: {error}"
+msgstr "Não foi possível pesquisar em uxwing.com: {error}"
+
+msgid "No se pudo descargar «{url}»: {error}"
+msgstr "Não foi possível transferir «{url}»: {error}"
+
+msgid "El archivo está vacío."
+msgstr "O ficheiro está vazio."
+
+msgid "UTF-16 ilegible: {error}"
+msgstr "UTF-16 ilegível: {error}"
+
+msgid "El archivo no está en UTF-8 ni en UTF-16."
+msgstr "O ficheiro não está em UTF-8 nem em UTF-16."
+
+msgid "El archivo no parece un SVG (no empieza por «<»)."
+msgstr "O ficheiro não parece um SVG (não começa por «<»)."
+
+msgid "XML mal formado: {error}"
+msgstr "XML mal formado: {error}"
+
+msgid "El elemento raíz es «{tag}», no «svg»."
+msgstr "O elemento raiz é «{tag}», não «svg»."
+
+msgid "librsvg no puede dibujar este SVG: {error}"
+msgstr "O librsvg não consegue desenhar este SVG: {error}"
+
+msgid "El SVG se puede leer pero no dibuja nada a {size}px (¿todo transparente o fuera del viewBox?)."
+msgstr "O SVG pode ser lido mas não desenha nada a {size}px (tudo transparente ou fora da viewBox?)."
+
+msgid "Buscar iconos en uxwing.com"
+msgstr "Procurar ícones em uxwing.com"
+
+msgid "Buscar en uxwing.com (p. ej. stl)"
+msgstr "Procurar em uxwing.com (p. ex. stl)"
+
+msgid "Buscar"
+msgstr "Procurar"
+
+msgid "Buscando en uxwing.com"
+msgstr "A procurar em uxwing.com"
+
+msgid "Abrir uxwing.com en el navegador"
+msgstr "Abrir uxwing.com no navegador"
+
+msgid "Escribe un término y pulsa Buscar."
+msgstr "Escreve um termo e prime Procurar."
+
+msgid "Iconos de uxwing.com · revisa su licencia"
+msgstr "Ícones de uxwing.com · verifica a licença"
+
+msgid "Escribe qué buscar."
+msgstr "Escreve o que procurar."
+
+msgid "Buscando «{term}» en uxwing.com…"
+msgstr "A procurar «{term}» em uxwing.com…"
+
+msgid "Error de red: {error}"
+msgstr "Erro de rede: {error}"
+
+msgid "Descargando iconos de uxwing.com… {done}/{total}"
+msgstr "A transferir ícones de uxwing.com… {done}/{total}"
+
+msgid "Sin resultados con icono descargable."
+msgstr "Sem resultados com ícone transferível."
+
+msgid "Ese SVG no vale: {error}"
+msgstr "Esse SVG não serve: {error}"
+
+msgid "Cambiar icono"
+msgstr "Mudar ícone"
+
+msgid "SVG local, 16–256 px"
+msgstr "SVG local, 16–256 px"
+
+msgid "Icono por extensión de archivo"
+msgstr "Ícone por extensão de ficheiro"
+
+msgid "Abrir SVG"
+msgstr "Abrir SVG"
+
+msgid "Preferencias"
+msgstr "Preferências"
+
+msgid "Acerca de"
+msgstr "Sobre"
+
+msgid "Ficheros seleccionados"
+msgstr "Ficheiros selecionados"
+
+msgid "Se cambiará el icono de todos los archivos con la misma extensión."
+msgstr "O ícone de todos os ficheiros com a mesma extensão será alterado."
+
+msgid "extensión (sin punto)"
+msgstr "extensão (sem ponto)"
+
+msgid "Añadir extensión"
+msgstr "Adicionar extensão"
+
+msgid "Sin icono elegido"
+msgstr "Nenhum ícone escolhido"
+
+msgid "Buscar en línea"
+msgstr "Procurar online"
+
+msgid "Elegir SVG…"
+msgstr "Escolher SVG…"
+
+msgid "Aplicar"
+msgstr "Aplicar"
+
+msgid "Iconos personalizados"
+msgstr "Ícones personalizados"
+
+msgid "Extensiones con icono aplicado por esta aplicación."
+msgstr "Extensões com ícone aplicado por esta aplicação."
+
+msgid "Ninguno todavía."
+msgstr "Nenhum ainda."
+
+msgid "Extensión no válida."
+msgstr "Extensão inválida."
+
+msgid "Quitar de la selección"
+msgstr "Remover da seleção"
+
+msgid "SVG en línea"
+msgstr "SVG online"
+
+msgid "el tema activo"
+msgstr "o tema ativo"
+
+msgid "El tema «{theme}» ya pinta ese icono (vía {providers}), así que lo que instales en hicolor no se verá."
+msgstr "O tema «{theme}» já desenha esse ícone (via {providers}), por isso o que instalares em hicolor não será visível."
+
+msgid "Puedes sobrescribirlo en tu copia del tema, junto con su variante simbólica, o instalarlo igualmente aunque no se vea con este tema."
+msgstr "Podes substituí-lo na tua cópia do tema, juntamente com a variante simbólica, ou instalá-lo mesmo assim, embora não fique visível com este tema."
+
+msgid "Puedes sobrescribirlo en tu copia del tema o instalarlo igualmente aunque no se vea con este tema."
+msgstr "Podes substituí-lo na tua cópia do tema ou instalá-lo mesmo assim, embora não fique visível com este tema."
+
+msgid "El tema ya tiene icono para {names}"
+msgstr "O tema já tem um ícone para {names}"
+
+msgid "Instalar sin cambiar el tema"
+msgstr "Instalar sem alterar o tema"
+
+msgid "Sobrescribir en el tema"
+msgstr "Substituir no tema"
+
+msgid "el tema"
+msgstr "o tema"
+
+msgid "Icono aplicado a {exts}, pero no se verá con «{theme}»."
+msgstr "Ícone aplicado a {exts}, mas não será visível com «{theme}»."
+
+msgid "Icono aplicado a {exts}."
+msgstr "Ícone aplicado a {exts}."
+
+msgid "Restaurar"
+msgstr "Restaurar"
+
+msgid "¿Restaurar el icono de .{ext}?"
+msgstr "Restaurar o ícone de .{ext}?"
+
+msgid "Se eliminarán los iconos instalados y el tipo volverá al icono genérico del sistema."
+msgstr "Os ícones instalados serão removidos e o tipo volta ao ícone genérico do sistema."
+
+msgid "Cancelar"
+msgstr "Cancelar"
+
+msgid "Icono de .{ext} restaurado."
+msgstr "Ícone de .{ext} restaurado."
+
+msgid "Después de aplicar"
+msgstr "Depois de aplicar"
+
+msgid "Reiniciar Nemo automáticamente"
+msgstr "Reiniciar o Nemo automaticamente"
+
+msgid "Cierra las ventanas de Nemo y relanza el escritorio al aplicar o restaurar, para que el cambio se vea al instante."
+msgstr "Fecha as janelas do Nemo e reinicia o ambiente depois de aplicar ou restaurar, para a mudança aparecer de imediato."
+
+msgid "Generar imágenes PNG"
+msgstr "Gerar imagens PNG"
+
+msgid "Crea los tamaños 16–256 px; sin ellas el SVG se ve peor y puede quedar tapado por un PNG antiguo."
+msgstr "Cria os tamanhos 16–256 px; sem eles o SVG fica pior e pode ser tapado por um PNG antigo."
+
+msgid "Borrar miniaturas de los ficheros seleccionados"
+msgstr "Apagar miniaturas dos ficheiros selecionados"
+
+msgid "Si no, se sigue viendo la miniatura y no el icono nuevo."
+msgstr "Caso contrário, continua a ver-se a miniatura em vez do ícone novo."
+
+msgid "the author"
+msgstr "the author"
+
+msgid "Aplica un icono SVG a todos los archivos de una extensión creando el paquete MIME de usuario correspondiente."
+msgstr "Aplica um ícone SVG a todos os ficheiros de uma extensão criando o pacote MIME de utilizador correspondente."
+
+msgid "{count} icono encontrado. Elige uno."
+msgid_plural "{count} iconos encontrados. Elige uno."
+msgstr[0] "{count} ícone encontrado. Escolhe um."
+msgstr[1] "{count} ícones encontrados. Escolhe um."

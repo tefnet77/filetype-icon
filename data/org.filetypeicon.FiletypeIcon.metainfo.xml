@@ -45,6 +45,13 @@
   </categories>
 
   <releases>
+    <release version="0.2.0" date="2026-11-29">
+      <description>
+        <p>Traducciones (inglés, francés, alemán, portugués e italiano) según el
+        idioma del sistema y crédito visible a uxwing.com en la búsqueda de
+        iconos.</p>
+      </description>
+    </release>
     <release version="0.1.0" date="2026-11-28">
       <description>
         <p>Primera versión: iconos por extensión, aviso de precedencia con el

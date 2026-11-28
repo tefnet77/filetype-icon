@@ -1,0 +1,460 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the filetype-icon package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: filetype-icon 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-28 15:18+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: filetypeicon/cli.py:15
+msgid "Cambia el icono de todos los archivos de una extensión."
+msgstr ""
+
+#: filetypeicon/cli.py:17
+msgid "archivos seleccionados en Nemo"
+msgstr ""
+
+#: filetypeicon/cli.py:19
+msgid "aplica el SVG sin abrir la interfaz"
+msgstr ""
+
+#: filetypeicon/cli.py:20
+msgid "icono SVG a instalar"
+msgstr ""
+
+#: filetypeicon/cli.py:22
+msgid "restaura el icono original"
+msgstr ""
+
+#: filetypeicon/cli.py:24
+msgid "lista las extensiones con icono personalizado"
+msgstr ""
+
+#: filetypeicon/cli.py:26
+msgid "muestra el tipo MIME y el destino sin tocar nada"
+msgstr ""
+
+#: filetypeicon/cli.py:28
+msgid "no generar PNG (solo SVG)"
+msgstr ""
+
+#: filetypeicon/cli.py:30
+msgid "no borrar miniaturas"
+msgstr ""
+
+#: filetypeicon/cli.py:32
+msgid ""
+"qué hacer si el tema activo ya tiene ese icono: keep = instalar en hicolor "
+"(puede no verse), overwrite = sobrescribirlo también en el tema"
+msgstr ""
+
+#: filetypeicon/cli.py:36
+msgid "abrir las preferencias"
+msgstr ""
+
+#: filetypeicon/cli.py:71 filetypeicon/cli.py:86
+#, python-brace-format
+msgid "Error: {error}"
+msgstr ""
+
+#: filetypeicon/cli.py:77
+msgid "Falta --svg PATH"
+msgstr ""
+
+#: filetypeicon/core.py:72
+msgid "No está instalado «update-mime-database»."
+msgstr ""
+
+#: filetypeicon/core.py:74
+#, python-brace-format
+msgid "update-mime-database falló: {error}"
+msgstr ""
+
+#: filetypeicon/core.py:245
+#, python-brace-format
+msgid "El paquete {package} no define «{type}»."
+msgstr ""
+
+#: filetypeicon/core.py:326
+#, python-brace-format
+msgid "Extensión no válida: «{ext}»."
+msgstr ""
+
+#: filetypeicon/core.py:333
+#, python-brace-format
+msgid "No se puede leer {path}: {error}"
+msgstr ""
+
+#: filetypeicon/core.py:338
+#, python-brace-format
+msgid "SVG no válido: {error}"
+msgstr ""
+
+#: filetypeicon/core.py:402
+#, python-brace-format
+msgid ""
+"El tema «{theme}» ya pinta un icono para «{icon}» (vía {providers}); el "
+"instalado no se verá mientras ese tema esté activo."
+msgstr ""
+
+#: filetypeicon/core.py:408
+#, python-brace-format
+msgid ""
+"El sistema sigue viendo «{type}» para .{ext}; puede hacer falta reiniciar "
+"Nemo o volver a iniciar sesión."
+msgstr ""
+
+#: filetypeicon/core.py:474
+#, python-brace-format
+msgid "«.{ext}» no tiene un icono instalado por esta aplicación."
+msgstr ""
+
+#: filetypeicon/mimedb.py:295
+#, python-brace-format
+msgid ""
+"«.{ext}» no tiene un tipo de archivo propio. Se creará el tipo «{target}» "
+"solo para esta extensión."
+msgstr ""
+
+#: filetypeicon/mimedb.py:299
+#, python-brace-format
+msgid ""
+"El tipo «{mime}» también lo usan: {others}. Para no tocarlas se creará el "
+"tipo «{target}» solo para «.{ext}»."
+msgstr ""
+
+#: filetypeicon/mimedb.py:305
+msgid ""
+"Al cambiar el tipo de archivo, el doble clic puede dejar de abrir el "
+"programa habitual en algunos casos; el programa predeterminado se hereda del "
+"tipo original cuando es posible."
+msgstr ""
+
+#: filetypeicon/online.py:60 filetypeicon/ui.py:366
+msgid "Icono"
+msgstr ""
+
+#: filetypeicon/online.py:78
+#, python-brace-format
+msgid "Respuesta demasiado grande ({url})."
+msgstr ""
+
+#: filetypeicon/online.py:89
+#, python-brace-format
+msgid "No se pudo buscar en uxwing.com: {error}"
+msgstr ""
+
+#: filetypeicon/online.py:110
+#, python-brace-format
+msgid "No se pudo descargar «{url}»: {error}"
+msgstr ""
+
+#: filetypeicon/svgicon.py:34
+msgid "El archivo está vacío."
+msgstr ""
+
+#: filetypeicon/svgicon.py:40
+#, python-brace-format
+msgid "UTF-16 ilegible: {error}"
+msgstr ""
+
+#: filetypeicon/svgicon.py:45
+msgid "El archivo no está en UTF-8 ni en UTF-16."
+msgstr ""
+
+#: filetypeicon/svgicon.py:48
+msgid "El archivo no parece un SVG (no empieza por «<»)."
+msgstr ""
+
+#: filetypeicon/svgicon.py:56
+#, python-brace-format
+msgid "XML mal formado: {error}"
+msgstr ""
+
+#: filetypeicon/svgicon.py:59
+#, python-brace-format
+msgid "El elemento raíz es «{tag}», no «svg»."
+msgstr ""
+
+#: filetypeicon/svgicon.py:72
+#, python-brace-format
+msgid "librsvg no puede dibujar este SVG: {error}"
+msgstr ""
+
+#: filetypeicon/svgicon.py:100
+#, python-brace-format
+msgid ""
+"El SVG se puede leer pero no dibuja nada a {size}px (¿todo transparente o "
+"fuera del viewBox?)."
+msgstr ""
+
+#: filetypeicon/ui.py:87 filetypeicon/ui.py:373
+msgid "Buscar iconos en uxwing.com"
+msgstr ""
+
+#: filetypeicon/ui.py:103
+msgid "Buscar en uxwing.com (p. ej. stl)"
+msgstr ""
+
+#: filetypeicon/ui.py:107
+msgid "Buscar"
+msgstr ""
+
+#: filetypeicon/ui.py:116
+msgid "Buscando en uxwing.com"
+msgstr ""
+
+#: filetypeicon/ui.py:120
+msgid "Abrir uxwing.com en el navegador"
+msgstr ""
+
+#: filetypeicon/ui.py:123
+msgid "Escribe un término y pulsa Buscar."
+msgstr ""
+
+#: filetypeicon/ui.py:143
+msgid "Iconos de uxwing.com · revisa su licencia"
+msgstr ""
+
+#: filetypeicon/ui.py:166
+msgid "Escribe qué buscar."
+msgstr ""
+
+#: filetypeicon/ui.py:169
+#, python-brace-format
+msgid "Buscando «{term}» en uxwing.com…"
+msgstr ""
+
+#: filetypeicon/ui.py:186
+#, python-brace-format
+msgid "Error de red: {error}"
+msgstr ""
+
+#: filetypeicon/ui.py:192
+#, python-brace-format
+msgid "Descargando iconos de uxwing.com… {done}/{total}"
+msgstr ""
+
+#: filetypeicon/ui.py:208
+msgid "Sin resultados con icono descargable."
+msgstr ""
+
+#: filetypeicon/ui.py:211
+#, python-brace-format
+msgid "{count} icono encontrado. Elige uno."
+msgid_plural "{count} iconos encontrados. Elige uno."
+msgstr[0] ""
+msgstr[1] ""
+
+#: filetypeicon/ui.py:254
+#, python-brace-format
+msgid "Ese SVG no vale: {error}"
+msgstr ""
+
+#: filetypeicon/ui.py:270 filetypeicon/ui.py:293 filetypeicon/ui.py:828
+msgid "Cambiar icono"
+msgstr ""
+
+#: filetypeicon/ui.py:278 filetypeicon/ui.py:370
+msgid "SVG local, 16–256 px"
+msgstr ""
+
+#: filetypeicon/ui.py:294
+msgid "Icono por extensión de archivo"
+msgstr ""
+
+#: filetypeicon/ui.py:297
+msgid "Abrir SVG"
+msgstr ""
+
+#: filetypeicon/ui.py:303
+msgid "Preferencias"
+msgstr ""
+
+#: filetypeicon/ui.py:304
+msgid "Acerca de"
+msgstr ""
+
+#: filetypeicon/ui.py:345
+msgid "Ficheros seleccionados"
+msgstr ""
+
+#: filetypeicon/ui.py:346
+msgid "Se cambiará el icono de todos los archivos con la misma extensión."
+msgstr ""
+
+#: filetypeicon/ui.py:349
+msgid "extensión (sin punto)"
+msgstr ""
+
+#: filetypeicon/ui.py:353 filetypeicon/ui.py:359
+msgid "Añadir extensión"
+msgstr ""
+
+#: filetypeicon/ui.py:369
+msgid "Sin icono elegido"
+msgstr ""
+
+#: filetypeicon/ui.py:371
+msgid "Buscar en línea"
+msgstr ""
+
+#: filetypeicon/ui.py:375
+msgid "Elegir SVG…"
+msgstr ""
+
+#: filetypeicon/ui.py:400
+msgid "Aplicar"
+msgstr ""
+
+#: filetypeicon/ui.py:410
+msgid "Iconos personalizados"
+msgstr ""
+
+#: filetypeicon/ui.py:411
+msgid "Extensiones con icono aplicado por esta aplicación."
+msgstr ""
+
+#: filetypeicon/ui.py:413
+msgid "Ninguno todavía."
+msgstr ""
+
+#: filetypeicon/ui.py:440
+msgid "Extensión no válida."
+msgstr ""
+
+#: filetypeicon/ui.py:468
+msgid "Quitar de la selección"
+msgstr ""
+
+#: filetypeicon/ui.py:523
+msgid "SVG en línea"
+msgstr ""
+
+#: filetypeicon/ui.py:556
+msgid "el tema activo"
+msgstr ""
+
+#: filetypeicon/ui.py:561
+#, python-brace-format
+msgid ""
+"El tema «{theme}» ya pinta ese icono (vía {providers}), así que lo que "
+"instales en hicolor no se verá."
+msgstr ""
+
+#: filetypeicon/ui.py:566
+msgid ""
+"Puedes sobrescribirlo en tu copia del tema, junto con su variante simbólica, "
+"o instalarlo igualmente aunque no se vea con este tema."
+msgstr ""
+
+#: filetypeicon/ui.py:570
+msgid ""
+"Puedes sobrescribirlo en tu copia del tema o instalarlo igualmente aunque no "
+"se vea con este tema."
+msgstr ""
+
+#: filetypeicon/ui.py:573
+#, python-brace-format
+msgid "El tema ya tiene icono para {names}"
+msgstr ""
+
+#: filetypeicon/ui.py:575
+msgid "Instalar sin cambiar el tema"
+msgstr ""
+
+#: filetypeicon/ui.py:576
+msgid "Sobrescribir en el tema"
+msgstr ""
+
+#: filetypeicon/ui.py:657
+msgid "el tema"
+msgstr ""
+
+#: filetypeicon/ui.py:658
+#, python-brace-format
+msgid "Icono aplicado a {exts}, pero no se verá con «{theme}»."
+msgstr ""
+
+#: filetypeicon/ui.py:661
+#, python-brace-format
+msgid "Icono aplicado a {exts}."
+msgstr ""
+
+#: filetypeicon/ui.py:707 filetypeicon/ui.py:721
+msgid "Restaurar"
+msgstr ""
+
+#: filetypeicon/ui.py:717
+#, python-brace-format
+msgid "¿Restaurar el icono de .{ext}?"
+msgstr ""
+
+#: filetypeicon/ui.py:718
+msgid ""
+"Se eliminarán los iconos instalados y el tipo volverá al icono genérico del "
+"sistema."
+msgstr ""
+
+#: filetypeicon/ui.py:720
+msgid "Cancelar"
+msgstr ""
+
+#: filetypeicon/ui.py:747
+#, python-brace-format
+msgid "Icono de .{ext} restaurado."
+msgstr ""
+
+#: filetypeicon/ui.py:800
+msgid "Después de aplicar"
+msgstr ""
+
+#: filetypeicon/ui.py:804
+msgid "Reiniciar Nemo automáticamente"
+msgstr ""
+
+#: filetypeicon/ui.py:805
+msgid ""
+"Cierra las ventanas de Nemo y relanza el escritorio al aplicar o restaurar, "
+"para que el cambio se vea al instante."
+msgstr ""
+
+#: filetypeicon/ui.py:809
+msgid "Generar imágenes PNG"
+msgstr ""
+
+#: filetypeicon/ui.py:810
+msgid ""
+"Crea los tamaños 16–256 px; sin ellas el SVG se ve peor y puede quedar "
+"tapado por un PNG antiguo."
+msgstr ""
+
+#: filetypeicon/ui.py:813
+msgid "Borrar miniaturas de los ficheros seleccionados"
+msgstr ""
+
+#: filetypeicon/ui.py:814
+msgid "Si no, se sigue viendo la miniatura y no el icono nuevo."
+msgstr ""
+
+#: filetypeicon/ui.py:831 filetypeicon/ui.py:835
+msgid "the author"
+msgstr ""
+
+#: filetypeicon/ui.py:832
+msgid ""
+"Aplica un icono SVG a todos los archivos de una extensión creando el paquete "
+"MIME de usuario correspondiente."
+msgstr ""

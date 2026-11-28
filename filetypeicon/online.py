@@ -8,6 +8,7 @@ import urllib.request
 from html.parser import HTMLParser
 
 from . import paths
+from .i18n import _
 
 BASE = "https://uxwing.com"
 USER_AGENT = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
@@ -56,7 +57,7 @@ def parse_search(html, term="", limit=24):
         if item["svg"] in seen:
             continue
         seen.add(item["svg"])
-        items.append({"title": item["title"] or "Icono",
+        items.append({"title": item["title"] or _("Icono"),
                       "page": item["page"],
                       "svg": item["svg"]})
     needle = term.strip().lower()
@@ -74,7 +75,8 @@ def _get(url, timeout=TIMEOUT, limit=MAX_SVG_BYTES):
     with urllib.request.urlopen(request, timeout=timeout) as response:
         data = response.read(limit + 1)
     if len(data) > limit:
-        raise OnlineError(f"Respuesta demasiado grande ({url}).")
+        raise OnlineError(_("Respuesta demasiado grande ({url}).").format(
+            url=url))
     return data
 
 
@@ -84,7 +86,8 @@ def search(term, limit=24):
     try:
         html = _get(url, limit=4 * 1024 * 1024).decode("utf-8", "replace")
     except Exception as exc:
-        raise OnlineError(f"No se pudo buscar en uxwing.com: {exc}") from exc
+        raise OnlineError(_("No se pudo buscar en uxwing.com: {error}").format(
+            error=exc)) from exc
     return parse_search(html, term, limit)
 
 
@@ -104,7 +107,8 @@ def fetch_svg(url):
     try:
         data = _get(url)
     except Exception as exc:
-        raise OnlineError(f"No se pudo descargar «{url}»: {exc}") from exc
+        raise OnlineError(_("No se pudo descargar «{url}»: {error}").format(
+            url=url, error=exc)) from exc
     with open(path, "wb") as fh:
         fh.write(data)
     return data

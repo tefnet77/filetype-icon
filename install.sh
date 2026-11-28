@@ -21,6 +21,8 @@ PY
 mkdir -p "$BIN_DIR" "$APP_DIR" "$ACTIONS_DIR" "$APPLICATIONS_DIR"
 rm -rf "$APP_DIR/filetypeicon"
 cp -r "$HERE/filetypeicon" "$APP_DIR/filetypeicon"
+rm -rf "$APP_DIR/locale"
+cp -r "$HERE/locale" "$APP_DIR/locale"
 find "$APP_DIR/filetypeicon" -name '__pycache__' -type d -prune -exec rm -rf {} +
 
 LAUNCHER="$BIN_DIR/filetype-icon"

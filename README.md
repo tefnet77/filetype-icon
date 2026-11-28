@@ -42,6 +42,7 @@ comandos para automatizar.
   de instalar: puedes sobrescribirlo en el tema (incluida su variante
   `-symbolic`) o instalarlo igualmente sabiendo que no se verá.
 - «Restaurar» deshace todo: iconos, paquete MIME y lo sobrescrito en el tema.
+- Interfaz y avisos **en el idioma del sistema** (es, en, fr, de, pt, it).
 
 ## Compatibilidad
 
@@ -186,11 +187,41 @@ usarlos desde scripts.
 - **Generar PNG 16–256** (recomendado).
 - **Borrar la miniatura en caché** de los archivos seleccionados.
 
+## Idiomas
+
+La interfaz, los avisos y la ayuda de la línea de comandos se traducen según el
+idioma del sistema, en este orden: `LANGUAGE`, `LC_ALL`, `LC_MESSAGES`, `LANG`.
+
+| Idioma | Código | Estado |
+|---|---|---|
+| Español | `es` | original (textos fuente) |
+| Inglés | `en` | completo |
+| Francés | `fr` | completo |
+| Alemán | `de` | completo |
+| Portugués | `pt` | completo |
+| Italiano | `it` | completo |
+
+Si el idioma pedido no tiene catálogo, se queda el español. Los textos están en
+`po/<idioma>.po` (gettext) y los catálogos compilados en
+`locale/<idioma>/LC_MESSAGES/filetype-icon.mo`.
+
+Para probar otro idioma sin cambiar la sesión:
+
+```sh
+LANGUAGE=en filetype-icon
+LANGUAGE=fr ./filetype-icon-0.2.0-x86_64.AppImage
+```
+
+Para añadir un idioma: copia `po/en.po` a `po/xx.po`, traduce, y compila con
+`msgfmt -o locale/xx/LC_MESSAGES/filetype-icon.mo po/xx.po`. Añade el código a
+`LANGUAGES` en `filetypeicon/i18n.py` para que aparezca en la documentación.
+
 ## Pruebas
 
 ```sh
 python3 tests/test_core.py             # lógica MIME, aislada en XDG temporal
 python3 tests/test_online.py           # parser de uxwing (sin red)
+python3 tests/test_i18n.py             # traducciones y vuelta al español
 python3 tests/test_theme_overwrite.py  # conflicto de tema: detectar, sobrescribir, restaurar
 python3 tests/test_ui_apply.py         # interfaz real (necesita pantalla)
 python3 tests/test_ui_restore.py       # restaurar sin selección no cierra
@@ -214,6 +245,8 @@ filetypeicon/ui.py       ventana GTK4/libadwaita
 filetypeicon/cli.py      argumentos y modo sin interfaz
 data/                    plantillas .desktop, .nemo_action y metadatos AppStream
 assets/                  icono de la aplicación
+po/                      traducciones (gettext)
+locale/                  catálogos compilados (.mo)
 tests/                   pruebas aisladas en XDG_DATA_HOME temporal
 docs/                    instalación, diseño y aviso de IA
 build-appimage.sh        empaquetado reproducible del AppImage

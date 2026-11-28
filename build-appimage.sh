@@ -41,6 +41,7 @@ mkdir -p "$APPDIR/usr/bin" "$APPDIR/usr/share/$APP" \
 
 # --- contenido -------------------------------------------------------------
 cp -r "$HERE/filetypeicon" "$APPDIR/usr/share/$APP/"
+cp -r "$HERE/locale" "$APPDIR/usr/share/$APP/locale"
 find "$APPDIR" -name '__pycache__' -type d -prune -exec rm -rf {} + 2>/dev/null || true
 
 cp "$HERE/assets/$APP.svg" "$APPDIR/usr/share/icons/hicolor/scalable/apps/$APP.svg"

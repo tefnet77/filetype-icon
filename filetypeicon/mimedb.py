@@ -12,6 +12,7 @@ import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 
 from . import paths
+from .i18n import _
 
 NS = "http://www.freedesktop.org/standards/shared-mime-info"
 XML_LANG = "{http://www.w3.org/XML/1998/namespace}lang"
@@ -290,16 +291,18 @@ def plan_for_ext(ext):
     plan.user_package = user_package_for(target)
 
     if generic:
-        plan.warnings.append(
-            f"«.{ext}» no tiene un tipo de archivo propio. Se creará el tipo "
-            f"«{target}» solo para esta extensión.")
+        plan.warnings.append(_(
+            "«.{ext}» no tiene un tipo de archivo propio. Se creará el tipo "
+            "«{target}» solo para esta extensión.").format(ext=ext, target=target))
     elif others:
-        plan.warnings.append(
-            f"El tipo «{mime}» también lo usan: {', '.join('.' + e for e in others)}. "
-            f"Para no tocarlas se creará el tipo «{target}» solo para «.{ext}».")
+        plan.warnings.append(_(
+            "El tipo «{mime}» también lo usan: {others}. Para no tocarlas se "
+            "creará el tipo «{target}» solo para «.{ext}».").format(
+                mime=mime, others=", ".join("." + e for e in others),
+                target=target, ext=ext))
     if dedicated and existing is None:
-        plan.warnings.append(
+        plan.warnings.append(_(
             "Al cambiar el tipo de archivo, el doble clic puede dejar de abrir "
             "el programa habitual en algunos casos; el programa predeterminado "
-            "se hereda del tipo original cuando es posible.")
+            "se hereda del tipo original cuando es posible."))
     return plan
