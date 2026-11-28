@@ -3,6 +3,22 @@
 Todas las fechas en formato AAAA-MM-DD. El proyecto sigue versionado
 semántico (`MAYOR.MENOR.PARCHE`).
 
+## 0.6.0 — 2026-11-28
+
+### Añadido
+
+- **Empaquetado `.deb`** con `build-deb.sh`: paquete `Architecture: all` que
+  instala en `/usr` (código, catálogos, lanzador, entrada de escritorio, icono,
+  metadatos AppStream) con dependencias declaradas
+  (`python3-gi`, `gir1.2-gtk-4.0`, `gir1.2-adw-1 >= 1.5`, `librsvg2-common`,
+  `shared-mime-info`). Incluye entradas de sistema para Nemo, Dolphin y
+  PCManFM y la extensión de Nautilus en
+  `/usr/share/nautilus-python/extensions/`; lo que es por usuario (script de
+  Nautilus, acciones de Thunar) sigue instalándose con
+  `filetype-icon --install-integrations`.
+- `data/nautilus-extension.py`: extensión de Nautilus válida para las APIs 4.0
+  y 3.0 del typelib.
+
 ## 0.5.0 — 2026-11-28
 
 ### Eliminado

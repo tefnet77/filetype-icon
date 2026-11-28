@@ -117,6 +117,23 @@ Desinstalar (restaura antes los iconos aplicados):
 
 Pasos manuales y dependencias por distro: [`docs/INSTALL.md`](docs/INSTALL.md).
 
+### Paquete .deb (Debian, Ubuntu, Mint)
+
+```sh
+./build-deb.sh
+sudo apt install ./dist/filetype-icon_<versión>_all.deb
+```
+
+Es un paquete `Architecture: all` que instala todo en `/usr` (código,
+catálogos, lanzador, entrada de escritorio, icono y metadatos) y declara las
+dependencias. Deja la entrada de menú contextual de sistema para **Nemo,
+Dolphin y PCManFM**, y la extensión de **Nautilus** (necesita
+`python3-nautilus`). Lo que solo puede ser por usuario —script de Nautilus y
+acciones de Thunar— se instala con `filetype-icon --install-integrations`.
+
+Antes de `apt remove`, cada usuario debería restaurar sus iconos
+(`filetype-icon --list` y `--restore EXT`); el paquete no toca los `$HOME`.
+
 ## Uso
 
 ### Desde Nemo
@@ -262,6 +279,7 @@ python3 tests/test_ui_theme_warning.py # diálogo de aviso y sobrescritura del t
 python3 tests/test_ui_online.py        # diálogo de búsqueda con resultados falsos
 python3 tests/test_ui_installed.py     # filtro de la lista instalada
 python3 tests/test_integration.py      # integración por explorador (sin escritorio)
+python3 tests/test_deb.py              # construye el .deb y valida su contenido
 ```
 
 Las de interfaz necesitan sesión gráfica y que **no haya otra instancia de la
@@ -285,6 +303,7 @@ locale/                  catálogos compilados (.mo)
 tests/                   pruebas aisladas en XDG_DATA_HOME temporal
 docs/                    instalación, diseño y aviso de IA
 install.sh, uninstall.sh instalación/desinstalación en el usuario
+build-deb.sh             empaquetado .deb para Debian/Ubuntu/Mint
 ```
 
 Archivos que crea en el usuario:
@@ -427,6 +446,24 @@ Uninstall (restores the icons applied first):
 ```
 
 Manual steps and per-distro dependencies: [`docs/INSTALL.md`](docs/INSTALL.md).
+
+### .deb package (Debian, Ubuntu, Mint)
+
+```sh
+./build-deb.sh
+sudo apt install ./dist/filetype-icon_<version>_all.deb
+```
+
+An `Architecture: all` package that installs everything under `/usr` (code,
+catalogues, launcher, desktop entry, icon and metadata) and declares the
+dependencies. It leaves the system-wide context-menu entry for **Nemo, Dolphin
+and PCManFM**, and the **Nautilus** extension (needs `python3-nautilus`). What
+can only be per user —the Nautilus script and Thunar actions— is installed with
+`filetype-icon --install-integrations`.
+
+Before `apt remove`, each user should restore their icons
+(`filetype-icon --list` and `--restore EXT`); the package never touches
+`$HOME`.
 
 ## Usage
 
@@ -571,6 +608,7 @@ python3 tests/test_ui_theme_warning.py # warning dialog and theme overwrite
 python3 tests/test_ui_online.py        # search dialog with fake results
 python3 tests/test_ui_installed.py     # installed-list filter
 python3 tests/test_integration.py      # per-file-manager integration (no desktop)
+python3 tests/test_deb.py              # builds the .deb and checks its contents
 ```
 
 The UI tests need a graphical session and **no other instance of the
@@ -594,6 +632,7 @@ locale/                  compiled catalogues (.mo)
 tests/                   isolated tests in a temporary XDG_DATA_HOME
 docs/                    installation, design and AI notice
 install.sh, uninstall.sh per-user install/uninstall
+build-deb.sh             .deb packaging for Debian/Ubuntu/Mint
 ```
 
 Files it creates in your home directory:

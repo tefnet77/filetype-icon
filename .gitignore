@@ -8,3 +8,7 @@ venv/
 # Pruebas y temporales
 .pytest_cache/
 *.log
+
+# Empaquetado
+build/
+dist/

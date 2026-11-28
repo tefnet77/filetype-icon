@@ -2,9 +2,9 @@
 
 [English](#installation) · **Español**
 
-Dos formas, de menos a más invasiva. Todas son por usuario: **no hace falta
-`sudo`** ni para instalar ni para desinstalar (solo para instalar dependencias
-del sistema).
+Tres formas: instalación por usuario (sin `sudo`), paquete `.deb` (en el
+sistema, con `sudo`) y manual. La app se comporta igual en las tres; solo
+cambia dónde quedan los ficheros.
 
 ## 1. Script de instalación
 
@@ -42,7 +42,20 @@ Desinstalar, restaurando antes todos los iconos aplicados:
 ./uninstall.sh
 ```
 
-## 2. Manual
+## 2. Paquete .deb
+
+```sh
+./build-deb.sh
+sudo apt install ./dist/filetype-icon_<versión>_all.deb
+```
+
+`Architecture: all`, instala en `/usr` y declara las dependencias
+(`python3-gi`, `gir1.2-gtk-4.0`, `gir1.2-adw-1 >= 1.5`, `librsvg2-common`,
+`shared-mime-info`). Deja entradas de sistema para Nemo, Dolphin y PCManFM, y
+la extensión de Nautilus (requiere `python3-nautilus`). El script de Nautilus y
+las acciones de Thunar son por usuario: `filetype-icon --install-integrations`.
+
+## 3. Manual
 
 ```sh
 install -d ~/.local/bin ~/.local/share/filetype-icon/app
@@ -118,8 +131,9 @@ EOF
 
 **English** · [Español](#instalación)
 
-Two ways, from least to most invasive. All of them are per-user: **no `sudo`
-needed** to install or uninstall (only to install system dependencies).
+Three ways: per-user install (no `sudo`), a `.deb` package (system-wide, needs
+`sudo`) and manual. The app behaves the same in all three; only the file
+locations change.
 
 ## 1. Install script
 
@@ -159,7 +173,21 @@ Uninstall, restoring every applied icon first:
 ./uninstall.sh
 ```
 
-## 2. Manual
+## 2. .deb package
+
+```sh
+./build-deb.sh
+sudo apt install ./dist/filetype-icon_<version>_all.deb
+```
+
+`Architecture: all`, installs under `/usr` and declares the dependencies
+(`python3-gi`, `gir1.2-gtk-4.0`, `gir1.2-adw-1 >= 1.5`, `librsvg2-common`,
+`shared-mime-info`). It ships system-wide entries for Nemo, Dolphin and
+PCManFM, plus the Nautilus extension (needs `python3-nautilus`). The Nautilus
+script and Thunar actions are per user: `filetype-icon
+--install-integrations`.
+
+## 3. Manual
 
 ```sh
 install -d ~/.local/bin ~/.local/share/filetype-icon/app
