@@ -138,6 +138,18 @@ botón **Restaurar** por extensión. Deja el tipo como estaba y elimina los icon
 instalados, incluidos los sobrescritos en el tema. Lo pisado queda en
 `~/.local/share/filetype-icon/backups/` por si hace falta a mano.
 
+### Para que se vea el cambio
+
+Nemo guarda el icono de cada fichero al cargar la vista, así que después de
+aplicar o restaurar es probable que sigas viendo el anterior. Para refrescarlo:
+
+- pulsa **F5** en la ventana de Nemo, o
+- reinicia Nemo: `nemo -q` (y vuelve a abrirlo), o cierra sesión.
+
+Si activas la preferencia **Reiniciar Nemo automáticamente**, la aplicación lo
+hace sola al terminar. Lo mismo vale para el escritorio: si el icono no cambia
+ahí, reinicia `nemo-desktop` o la sesión.
+
 ## Cómo funciona por dentro
 
 1. **Tipo MIME.** Se pregunta a GIO qué tipo corresponde a la extensión. Si el
@@ -432,6 +444,18 @@ The “Custom icons” list shows what the application has touched, with a
 **Restore** button per extension. It leaves the type as it was and removes the
 installed icons, including those overwritten in the theme. Whatever was
 replaced stays in `~/.local/share/filetype-icon/backups/` for manual recovery.
+
+### Making the change visible
+
+Nemo remembers each file's icon when it loads a view, so after applying or
+restoring you will probably still see the old one. To refresh it:
+
+- press **F5** in the Nemo window, or
+- restart Nemo: `nemo -q` (then reopen it), or log out and back in.
+
+If you enable the **Restart Nemo automatically** preference, the application
+does it for you when it finishes. The same goes for the desktop: if the icon
+does not change there, restart `nemo-desktop` or the session.
 
 ## How it works
 
