@@ -6,7 +6,7 @@ Este repositorio se desarrolló con **asistencia de inteligencia artificial**.
 
 | Parte | Origen |
 |---|---|
-| Código (`filetypeicon/`) | Generado por IA (asistencia de IA) a partir de las peticiones de the author, con correcciones sucesivas sobre fallos reales encontrados al probarlo |
+| Código (`filetypeicon/`) | Generado por IA |
 | Documentación (`README.md`, `docs/`, `CHANGELOG.md`) | Redactada por IA a partir del código y de las pruebas ejecutadas |
 | Empaquetado (`install.sh`, `uninstall.sh`, `build-appimage.sh`, AppImage) | Generado por IA |
 | Requisitos, decisiones de diseño y criterios de aceptación | the author |
