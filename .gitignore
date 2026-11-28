@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Empaquetado
+build/
+dist/
+*.AppImage
+*.AppImage.zsync
+appimagetool*
+
+# Pruebas y temporales
+.pytest_cache/
+*.log

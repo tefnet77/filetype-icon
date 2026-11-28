@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Cambiar icono
+Name[es]=Cambiar icono
+Comment=Cambiar el icono de todos los archivos de una extensión
+Comment[es]=Cambiar el icono de todos los archivos de una extensión
+Exec=@BIN@ %F
+Icon=preferences-desktop-icons
+Terminal=false
+Categories=Utility;
+Keywords=icon;mime;extension;icono;extensión;
+StartupNotify=true

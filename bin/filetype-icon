@@ -1,0 +1,5 @@
+#!/bin/sh
+# Lanzador para desarrollo: usa el paquete del propio repositorio.
+HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+ROOT=$(CDPATH= cd -- "$HERE/.." && pwd)
+PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}" exec /usr/bin/python3 -m filetypeicon "$@"

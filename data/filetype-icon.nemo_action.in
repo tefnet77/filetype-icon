@@ -1,0 +1,13 @@
+[Nemo Action]
+# Selection=notnone: en Nemo, "m" exige MÁS de un elemento seleccionado
+# (get_visibility: selected_count > 1) y con un solo fichero la acción no
+# aparecería. "notnone" = al menos uno.
+Name=Cambiar icono
+Name[es]=Cambiar icono
+Comment=Cambiar el icono de todos los archivos con esta extensión
+Comment[es]=Cambiar el icono de todos los archivos con esta extensión
+Exec=@BIN@ %F
+Icon-Name=preferences-desktop-icons
+Selection=notnone
+Extensions=nodirs;
+Quote=double

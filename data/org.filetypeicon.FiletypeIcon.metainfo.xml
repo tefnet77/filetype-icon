@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.filetypeicon.FiletypeIcon</id>
+  <name>Cambiar icono</name>
+  <summary>Cambia el icono de todos los archivos de una extensión</summary>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+
+  <developer id="org.filetypeicon">
+    <name>the author</name>
+  </developer>
+
+  <description>
+    <p>
+      Elige un SVG y aplícalo a todos los archivos de una extensión. La
+      aplicación escribe el paquete MIME de usuario, instala el icono con el
+      nombre que consulta GTK y refresca las cachés.
+    </p>
+    <p>Funciones principales:</p>
+    <ul>
+      <li>Crea un tipo propio cuando la extensión comparte tipo con otras.</li>
+      <li>Genera los PNG de 16 a 256 px, y sus variantes HiDPI.</li>
+      <li>Valida el SVG de verdad: un SVG ilegible se ignora en silencio en GTK.</li>
+      <li>Avisa si el tema de iconos activo ya pinta ese icono y permite sobrescribirlo.</li>
+      <li>Restaura el aspecto original de fábrica en un clic.</li>
+      <li>Acción en el menú contextual de Nemo y modo de línea de comandos.</li>
+    </ul>
+    <p>
+      Aviso: el código y esta documentación se generaron con asistencia de IA.
+      Ver docs/AI-GENERATED.md en el repositorio.
+    </p>
+  </description>
+
+  <launchable type="desktop-id">filetype-icon.desktop</launchable>
+  <provides>
+    <binary>filetype-icon</binary>
+  </provides>
+
+  <url type="homepage">https://github.com/tefnet77/filetype-icon</url>
+  <url type="bugtracker">https://github.com/tefnet77/filetype-icon/issues</url>
+
+  <categories>
+    <category>Utility</category>
+    <category>Settings</category>
+  </categories>
+
+  <releases>
+    <release version="0.1.0" date="2026-11-28">
+      <description>
+        <p>Primera versión: iconos por extensión, aviso de precedencia con el
+        tema, restaurar, AppImage y suites de pruebas.</p>
+      </description>
+    </release>
+  </releases>
+
+  <content_rating type="oars-1.1"/>
+</component>
