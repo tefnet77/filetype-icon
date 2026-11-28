@@ -1,9 +1,8 @@
 """Traducciones de la interfaz (gettext).
 
-Los textos fuente están en español; las traducciones viven en `locale/` (o en
-`$APPDIR/usr/share/filetype-icon/locale` dentro del AppImage). El idioma se
-elige con el locale del sistema (LANGUAGE, LC_ALL, LC_MESSAGES, LANG) y, si no
-hay catálogo para ese idioma, se queda el español.
+Los textos fuente están en español; las traducciones viven en `locale/`, junto
+al paquete. El idioma se elige con el locale del sistema (LANGUAGE, LC_ALL,
+LC_MESSAGES, LANG) y, si no hay catálogo para ese idioma, se usa el inglés.
 """
 
 import gettext
@@ -29,10 +28,6 @@ _language = "es"
 
 def _locale_dirs():
     dirs = []
-    appdir = os.environ.get("APPDIR")
-    if appdir:
-        dirs.append(os.path.join(appdir, "usr", "share", "filetype-icon",
-                                 "locale"))
     here = os.path.dirname(os.path.abspath(__file__))
     dirs.append(os.path.join(os.path.dirname(here), "locale"))
     dirs.append(os.path.join(paths.data_home(), "locale"))

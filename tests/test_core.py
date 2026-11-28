@@ -210,6 +210,28 @@ def test_apply_many_reports_errors():
     core.restore_ext("obj")
 
 
+def test_theme_detection_survives_missing_schemas():
+    """En Ubuntu no existe org.cinnamon.desktop.interface: no debe abortar.
+
+    Gio.Settings.new() con un esquema ausente llama a g_error() (GLib-GIO-ERROR,
+    Aborted), un crash que no se puede capturar con try/except.
+    """
+    import subprocess
+    empty = os.path.join(TMP, "no-schemas")
+    os.makedirs(empty, exist_ok=True)
+    env = dict(os.environ)
+    env["GSETTINGS_SCHEMA_DIR"] = empty
+    code = ("import sys\n"
+            f"sys.path.insert(0, {ROOT!r})\n"
+            "from filetypeicon import svgicon\n"
+            "print(svgicon._settings_theme())\n"
+            "print(svgicon.active_theme())\n")
+    result = subprocess.run([sys.executable, "-c", code], env=env,
+                            capture_output=True, text=True, timeout=60)
+    assert result.returncode == 0, result.stderr
+    assert "GLib-GIO-ERROR" not in result.stderr, result.stderr
+
+
 def test_nemo_action_semantics():
     """La acción debe verse con UN fichero seleccionado y no en carpetas."""
     import configparser

@@ -85,7 +85,6 @@ for idioma in ("en", "fr", "de", "pt", "it"):
     if not os.path.exists(mo):
         fallos.append(f"{idioma}: falta el catálogo compilado {mo}")
 
-# La versión de la app aparece en el nombre del AppImage: comprobación suave
 print("idiomas probados:", ", ".join(ESPERADO))
 for idioma in ("en", "fr", "de"):
     print(f"  {idioma}:", estado[idioma][0][:3] if estado[idioma][0] else "ERROR")

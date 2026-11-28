@@ -60,7 +60,7 @@
     <release version="0.1.0" date="2026-11-28">
       <description>
         <p>Primera versión: iconos por extensión, aviso de precedencia con el
-        tema, restaurar, AppImage y suites de pruebas.</p>
+        tema, restaurar y suites de pruebas.</p>
       </description>
     </release>
   </releases>

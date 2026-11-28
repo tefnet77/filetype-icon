@@ -2,66 +2,25 @@
 
 [English](#installation) · **Español**
 
-Tres formas, de menos a más invasiva. Todas son por usuario: **no hace falta
+Dos formas, de menos a más invasiva. Todas son por usuario: **no hace falta
 `sudo`** ni para instalar ni para desinstalar (solo para instalar dependencias
 del sistema).
 
-## 1. AppImage
-
-```sh
-chmod +x filetype-icon-*.AppImage
-./filetype-icon-*.AppImage
-```
-
-El AppImage **no empaqueta** Python, GTK ni libadwaita: usa los del sistema. Al
-arrancar comprueba las dependencias y, si falta alguna, lo dice.
-
-### Integrarlo en el menú y en Nemo
-
-Con [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher) basta
-con ejecutarlo una vez. A mano:
-
-```sh
-mkdir -p ~/.local/bin ~/.local/share/applications ~/.local/share/nemo/actions
-cp filetype-icon-*.AppImage ~/.local/bin/filetype-icon.AppImage
-chmod +x ~/.local/bin/filetype-icon.AppImage
-```
-
-`~/.local/share/applications/filetype-icon.desktop`:
-
-```ini
-[Desktop Entry]
-Type=Application
-Name=Cambiar icono
-Comment=Cambiar el icono de todos los archivos de una extensión
-Exec=/home/TU_USUARIO/.local/bin/filetype-icon.AppImage %F
-Icon=filetype-icon
-Terminal=false
-Categories=Utility;
-```
-
-`~/.local/share/nemo/actions/filetype-icon.nemo_action`:
-
-```ini
-[Nemo Action]
-Name=Cambiar icono
-Comment=Cambiar el icono de todos los archivos con esta extensión
-Exec=/home/TU_USUARIO/.local/bin/filetype-icon.AppImage %F
-Icon-Name=preferences-desktop-icons
-Selection=notnone
-Extensions=nodirs;
-Quote=double
-```
-
-Después: `update-desktop-database ~/.local/share/applications` y reiniciar Nemo
-(`nemo -q`, o cerrar sesión).
-
-## 2. Script de instalación
+## 1. Script de instalación
 
 ```sh
 git clone https://github.com/tefnet77/filetype-icon.git
 cd filetype-icon
 ./install.sh
+```
+
+Comprueba antes de copiar nada: Python ≥ 3.10, GTK ≥ 4.10, libadwaita ≥ 1.5,
+rasterizador SVG (gdk-pixbuf o librsvg+cairo) y `update-mime-database`. Si
+falta algo, muestra qué paquete lo cubre y el comando a lanzar:
+
+```sh
+./install.sh --install-deps          # detecta la distro y lo instala con sudo
+./install.sh --install-deps --yes    # sin preguntar
 ```
 
 Deja:
@@ -70,8 +29,12 @@ Deja:
 ~/.local/bin/filetype-icon
 ~/.local/share/filetype-icon/app/filetypeicon/
 ~/.local/share/applications/filetype-icon.desktop
-~/.local/share/nemo/actions/filetype-icon.nemo_action
+~/.local/share/nemo/actions/filetype-icon.nemo_action      (si hay Nemo)
+~/.local/share/nautilus/scripts/Cambiar icono              (si hay Nautilus)
 ```
+
+La integración se escribe para cada explorador detectado (Nemo, Nautilus,
+Dolphin, Thunar, PCManFM); `filetype-icon --file-managers` dice cuáles ve.
 
 Desinstalar, restaurando antes todos los iconos aplicados:
 
@@ -79,7 +42,7 @@ Desinstalar, restaurando antes todos los iconos aplicados:
 ./uninstall.sh
 ```
 
-## 3. Manual
+## 2. Manual
 
 ```sh
 install -d ~/.local/bin ~/.local/share/filetype-icon/app
@@ -94,16 +57,22 @@ PYTHONPATH="$HOME/.local/share/filetype-icon/app${PYTHONPATH:+:$PYTHONPATH}" \
   exec /usr/bin/python3 -m filetypeicon "$@"
 ```
 
-Y copiar las plantillas de `data/` sustituyendo `@BIN@` por la ruta del
-lanzador, igual que hace `install.sh`.
+Para la entrada de menú, copia `data/filetype-icon.desktop.in` sustituyendo
+`@BIN@` por la ruta del lanzador. Para el menú contextual, ejecuta una vez:
+
+```sh
+filetype-icon --install-integrations --bin "$HOME/.local/bin/filetype-icon"
+```
+
+Escribe la entrada del explorador detectado (`--file-managers` dice cuáles ve).
 
 ## Dependencias
 
 ### Debian / Ubuntu / Linux Mint
 
 ```sh
-sudo apt install python3 python3-gi python3-gi-cairo python3-cairo \
-                 gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-rsvg-2.0
+sudo apt install python3 python3-gi \
+                 gir1.2-gtk-4.0 gir1.2-adw-1 librsvg2-common shared-mime-info
 ```
 
 En Mint 21/Ubuntu 22.04 las versiones de GTK (4.6) y libadwaita (1.1) son
@@ -112,13 +81,13 @@ demasiado antiguas: hacen falta **GTK ≥ 4.10** y **libadwaita ≥ 1.5**.
 ### Fedora
 
 ```sh
-sudo dnf install python3 python3-gobject python3-cairo gtk4 libadwaita librsvg2
+sudo dnf install python3 python3-gobject gtk4 libadwaita librsvg2 shared-mime-info
 ```
 
 ### Arch / Manjaro
 
 ```sh
-sudo pacman -S python python-gobject python-cairo gtk4 libadwaita librsvg
+sudo pacman -S python python-gobject gtk4 libadwaita librsvg shared-mime-info
 ```
 
 ### Comprobar versiones
@@ -149,66 +118,25 @@ EOF
 
 **English** · [Español](#instalación)
 
-Three ways, from least to most invasive. All of them are per-user: **no `sudo`
+Two ways, from least to most invasive. All of them are per-user: **no `sudo`
 needed** to install or uninstall (only to install system dependencies).
 
-## 1. AppImage
-
-```sh
-chmod +x filetype-icon-*.AppImage
-./filetype-icon-*.AppImage
-```
-
-The AppImage does **not** bundle Python, GTK or libadwaita: it uses the system
-ones. On startup it checks the dependencies and tells you if anything is
-missing.
-
-### Adding it to the menu and to Nemo
-
-With [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher) just
-run it once. By hand:
-
-```sh
-mkdir -p ~/.local/bin ~/.local/share/applications ~/.local/share/nemo/actions
-cp filetype-icon-*.AppImage ~/.local/bin/filetype-icon.AppImage
-chmod +x ~/.local/bin/filetype-icon.AppImage
-```
-
-`~/.local/share/applications/filetype-icon.desktop`:
-
-```ini
-[Desktop Entry]
-Type=Application
-Name=Change icon
-Comment=Change the icon of every file with one extension
-Exec=/home/YOUR_USER/.local/bin/filetype-icon.AppImage %F
-Icon=filetype-icon
-Terminal=false
-Categories=Utility;
-```
-
-`~/.local/share/nemo/actions/filetype-icon.nemo_action`:
-
-```ini
-[Nemo Action]
-Name=Change icon
-Comment=Change the icon of every file with this extension
-Exec=/home/YOUR_USER/.local/bin/filetype-icon.AppImage %F
-Icon-Name=preferences-desktop-icons
-Selection=notnone
-Extensions=nodirs;
-Quote=double
-```
-
-Then: `update-desktop-database ~/.local/share/applications` and restart Nemo
-(`nemo -q`, or log out).
-
-## 2. Install script
+## 1. Install script
 
 ```sh
 git clone https://github.com/tefnet77/filetype-icon.git
 cd filetype-icon
 ./install.sh
+```
+
+It checks before copying anything: Python ≥ 3.10, GTK ≥ 4.10, libadwaita ≥ 1.5,
+an SVG rasteriser (gdk-pixbuf or librsvg+cairo) and `update-mime-database`. If
+something is missing it shows the package that covers it and the command to
+run:
+
+```sh
+./install.sh --install-deps          # detects the distro and installs with sudo
+./install.sh --install-deps --yes    # without asking
 ```
 
 It leaves:
@@ -218,8 +146,12 @@ It leaves:
 ~/.local/share/filetype-icon/app/filetypeicon/
 ~/.local/share/filetype-icon/app/locale/
 ~/.local/share/applications/filetype-icon.desktop
-~/.local/share/nemo/actions/filetype-icon.nemo_action
+~/.local/share/nemo/actions/filetype-icon.nemo_action      (if Nemo is present)
+~/.local/share/nautilus/scripts/Cambiar icono              (if Nautilus is present)
 ```
+
+The integration is written for every detected file manager (Nemo, Nautilus,
+Dolphin, Thunar, PCManFM); `filetype-icon --file-managers` lists them.
 
 Uninstall, restoring every applied icon first:
 
@@ -227,7 +159,7 @@ Uninstall, restoring every applied icon first:
 ./uninstall.sh
 ```
 
-## 3. Manual
+## 2. Manual
 
 ```sh
 install -d ~/.local/bin ~/.local/share/filetype-icon/app
@@ -242,16 +174,23 @@ PYTHONPATH="$HOME/.local/share/filetype-icon/app${PYTHONPATH:+:$PYTHONPATH}" \
   exec /usr/bin/python3 -m filetypeicon "$@"
 ```
 
-And copy the templates from `data/` replacing `@BIN@` with the launcher path,
-just like `install.sh` does.
+For the menu entry, copy `data/filetype-icon.desktop.in` replacing `@BIN@`
+with the launcher path. For the context menu, run once:
+
+```sh
+filetype-icon --install-integrations --bin "$HOME/.local/bin/filetype-icon"
+```
+
+It writes the entry for the detected file manager (`--file-managers` lists
+them).
 
 ## Dependencies
 
 ### Debian / Ubuntu / Linux Mint
 
 ```sh
-sudo apt install python3 python3-gi python3-gi-cairo python3-cairo \
-                 gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-rsvg-2.0
+sudo apt install python3 python3-gi \
+                 gir1.2-gtk-4.0 gir1.2-adw-1 librsvg2-common shared-mime-info
 ```
 
 On Mint 21/Ubuntu 22.04 the GTK (4.6) and libadwaita (1.1) versions are too
@@ -260,13 +199,13 @@ old: you need **GTK ≥ 4.10** and **libadwaita ≥ 1.5**.
 ### Fedora
 
 ```sh
-sudo dnf install python3 python3-gobject python3-cairo gtk4 libadwaita librsvg2
+sudo dnf install python3 python3-gobject gtk4 libadwaita librsvg2 shared-mime-info
 ```
 
 ### Arch / Manjaro
 
 ```sh
-sudo pacman -S python python-gobject python-cairo gtk4 libadwaita librsvg
+sudo pacman -S python python-gobject gtk4 libadwaita librsvg shared-mime-info
 ```
 
 ### Checking versions

@@ -5,13 +5,6 @@ __pycache__/
 .venv/
 venv/
 
-# Empaquetado
-build/
-dist/
-*.AppImage
-*.AppImage.zsync
-appimagetool*
-
 # Pruebas y temporales
 .pytest_cache/
 *.log

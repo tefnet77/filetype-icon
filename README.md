@@ -4,12 +4,12 @@ Utilidad de escritorio para Linux que cambia el icono de **todos los archivos
 de una extensión** (`*.stl`, `*.obj`, `*.json`…) creando el paquete MIME de
 usuario correspondiente y colocando el icono donde GTK lo va a encontrar.
 
-Interfaz GTK4 + libadwaita, acción en el menú contextual de Nemo y línea de
-comandos para automatizar.
+Interfaz GTK4 + libadwaita, entrada en el menú contextual de tu explorador de
+archivos (Nemo, Nautilus, Dolphin, Thunar, PCManFM) y línea de comandos para
+automatizar.
 
-> **Aviso: proyecto generado con asistencia de IA.** El código, la
-> documentación y el empaquetado AppImage se escribieron con ayuda de un agente
-> de IA.
+> **Aviso: proyecto generado con asistencia de IA.** El código y la
+> documentación se escribieron con ayuda de un agente de IA.
 
 **Español** · [English](#english)
 
@@ -26,7 +26,6 @@ comandos para automatizar.
 - [Preferencias](#preferencias)
 - [Pruebas](#pruebas)
 - [Estructura del repositorio](#estructura-del-repositorio)
-- [Compilar el AppImage](#compilar-el-appimage)
 - [Licencia](#licencia)
 
 ## Qué hace
@@ -49,9 +48,10 @@ comandos para automatizar.
 ## Compatibilidad
 
 Pensado para escritorios Linux con **GTK 4 y libadwaita**, es decir, el mundo
-GNOME/Cinnamon. La integración del menú contextual es para Nemo. La ventana y
-la línea de comandos funcionan en cualquier escritorio que tenga las
-bibliotecas.
+GNOME/Cinnamon. `install.sh` detecta los exploradores instalados y escribe la
+entrada «Cambiar icono» en el formato de cada uno (Nemo, Nautilus, Dolphin,
+Thunar, PCManFM); Caja todavía no está soportado. La ventana y la línea de
+comandos funcionan en cualquier escritorio que tenga las bibliotecas.
 
 | Componente | Mínimo | Notas |
 |---|---|---|
@@ -59,15 +59,15 @@ bibliotecas.
 | GTK | 4.10 | `Gtk.FileDialog` |
 | libadwaita | 1.5 | `Adw.AlertDialog`, `Adw.PreferencesDialog`, `Adw.AboutDialog` |
 | PyGObject (`python3-gi`) | 3.42 | |
-| PyGObject-cairo (`python3-gi-cairo`) | 3.42 | dibujar el SVG con cairo |
-| librsvg (`gi.repository.Rsvg`) | 2.40 | rasterizar a PNG |
-| pycairo | 1.20 | dibujo a PNG |
-| Nemo | 5.x | opcional: solo la acción del menú contextual |
+| librsvg2-common | 2.40 | cargador SVG de gdk-pixbuf (rasterizar a PNG) |
+| GdkPixbuf (`gi.repository.GdkPixbuf`) | 2.42 | dibujo y PNG |
+| shared-mime-info (`update-mime-database`) | — | aplicar el paquete MIME |
+| Explorador | — | opcional: Nemo, Nautilus, Dolphin, Thunar o PCManFM |
 
 Probado **únicamente** en:
 
 - **Linux Mint 27** (Cinnamon, sesión **Wayland**), kernel 7.3.6
-- GTK 4.22.4 · libadwaita 1.9.1 · Python 3.14.4 · PyGObject 3.56.2 · pycairo
+- GTK 4.22.4 · libadwaita 1.9.1 · Python 3.14.4 · PyGObject 3.56.2
 - Tema de iconos **Mint-Y-Teal** (herencia `Mint-Y → Adwaita → hicolor`)
 
 **No probado** en: KDE Plasma, XFCE, GNOME puro, otros compositores Wayland,
@@ -75,26 +75,6 @@ pantallas HiDPI fraccionarias, ni temas de iconos que no sigan el estándar de
 `index.theme`. Nada de esto está garantizado; los parches son bienvenidos.
 
 ## Instalación
-
-### AppImage (sin instalar)
-
-1. Descarga `filetype-icon-<versión>-x86_64.AppImage` desde **Releases**.
-2. Dale permisos y ejecútalo:
-
-```sh
-chmod +x filetype-icon-*.AppImage
-./filetype-icon-*.AppImage
-```
-
-El AppImage **no incluye** Python ni GTK: usa los del sistema. Necesitas los
-paquetes de la tabla anterior. En Debian/Ubuntu/Mint:
-
-```sh
-sudo apt install python3-gi python3-gi-cairo python3-cairo gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-rsvg-2.0
-```
-
-Si falta algo, el AppImage lo dice al arrancar en vez de fallar en silencio.
-Para integrarlo en el menú y en Nemo, ver [`docs/INSTALL.md`](docs/INSTALL.md).
 
 ### Instalación en el usuario (script)
 
@@ -104,10 +84,30 @@ cd filetype-icon
 ./install.sh
 ```
 
+Antes de copiar nada, `install.sh` comprueba: Python ≥ 3.10, GTK ≥ 4.10,
+libadwaita ≥ 1.5, un rasterizador SVG (cargador de gdk-pixbuf o librsvg+cairo)
+y `update-mime-database` (shared-mime-info). Si falta `gtk-update-icon-cache` o
+`pgrep`, avisa pero sigue. No instala paquetes: solo verifica.
+
+Si falta algo, el instalador termina diciendo cómo arreglarlo:
+
+```
+Faltan dependencias:
+- GTK 4.10 o superior  →  gir1.2-gtk-4.0
+...
+Instálalas con:
+    ./install.sh --install-deps
+```
+
+`--install-deps` detecta la familia de la distro (Debian/Ubuntu/Mint,
+Fedora/RHEL, Arch, openSUSE), muestra el comando exacto con `sudo`, pide
+confirmación y lo ejecuta; después vuelve a comprobar. `--yes` evita la
+pregunta.
+
 Copia la aplicación a `~/.local/share/filetype-icon/app`, deja el lanzador en
 `~/.local/bin/filetype-icon`, la entrada de menú en
-`~/.local/share/applications/` y la acción de Nemo en
-`~/.local/share/nemo/actions/`. Sin `sudo`.
+`~/.local/share/applications/` y la integración del menú contextual en cada
+explorador detectado (Nemo, Nautilus, Dolphin, Thunar, PCManFM). Sin `sudo`.
 
 Desinstalar (restaura antes los iconos aplicados):
 
@@ -226,12 +226,26 @@ Para probar otro idioma sin cambiar la sesión:
 
 ```sh
 LANGUAGE=en filetype-icon
-LANGUAGE=fr ./filetype-icon-*.AppImage
 ```
 
 Para añadir un idioma: copia `po/en.po` a `po/xx.po`, traduce, y compila con
 `msgfmt -o locale/xx/LC_MESSAGES/filetype-icon.mo po/xx.po`. Añade el código a
 `LANGUAGES` en `filetypeicon/i18n.py` para que aparezca en la documentación.
+
+## Ubuntu / GNOME
+
+La app funciona igual en GNOME (probada en la ISO de Ubuntu): el tema se
+detecta con `Gtk.Settings`, luego GSettings (comprobando antes que el esquema
+exista: `org.cinnamon.desktop.interface` no está en Ubuntu y `Gio.Settings.new`
+aborta el proceso si falta) y, como último recurso, `gsettings` o
+`gtk-*/settings.ini`.
+
+En Nautilus la entrada se instala como **script** (`~/.local/share/nautilus/
+scripts/Cambiar icono`), así que aparece en clic derecho → **Scripts** →
+«Cambiar icono». Si está instalado `nautilus-python` (`python3-nautilus`), se
+añade además una extensión (`~/.local/share/nautilus-python/extensions/`) que
+muestra la entrada en el menú principal, sin el submenú **Scripts**. Ambas
+reciben la selección tal cual; las carpetas se ignoran.
 
 ## Pruebas
 
@@ -247,6 +261,7 @@ python3 tests/test_ui_reactivate.py    # la selección del menú no se queda peg
 python3 tests/test_ui_theme_warning.py # diálogo de aviso y sobrescritura del tema
 python3 tests/test_ui_online.py        # diálogo de búsqueda con resultados falsos
 python3 tests/test_ui_installed.py     # filtro de la lista instalada
+python3 tests/test_integration.py      # integración por explorador (sin escritorio)
 ```
 
 Las de interfaz necesitan sesión gráfica y que **no haya otra instancia de la
@@ -261,6 +276,7 @@ filetypeicon/mimedb.py   base MIME (globs, alias, comentarios) y plan
 filetypeicon/svgicon.py  validación, PNGs, temas de iconos y sobrescritura
 filetypeicon/core.py     paquete MIME, manifiesto, restaurar, reiniciar Nemo
 filetypeicon/ui.py       ventana GTK4/libadwaita
+filetypeicon/integration.py  entrada de menú por explorador (Nemo, Nautilus…)
 filetypeicon/cli.py      argumentos y modo sin interfaz
 data/                    plantillas .desktop, .nemo_action y metadatos AppStream
 assets/                  icono de la aplicación
@@ -268,7 +284,6 @@ po/                      traducciones (gettext)
 locale/                  catálogos compilados (.mo)
 tests/                   pruebas aisladas en XDG_DATA_HOME temporal
 docs/                    instalación, diseño y aviso de IA
-build-appimage.sh        empaquetado reproducible del AppImage
 install.sh, uninstall.sh instalación/desinstalación en el usuario
 ```
 
@@ -283,17 +298,6 @@ Archivos que crea en el usuario:
 ~/.local/share/filetype-icon/manifest.json   (qué se aplicó y copias de seguridad)
 ~/.config/filetype-icon/config.json          (preferencias)
 ```
-
-## Compilar el AppImage
-
-```sh
-./build-appimage.sh
-# -> dist/filetype-icon-<versión>-x86_64.AppImage
-```
-
-El script monta un AppDir con el paquete, el lanzador, la entrada de escritorio
-y el icono, y usa `appimagetool` (lo descarga si no está). Ver
-[`docs/INSTALL.md`](docs/INSTALL.md).
 
 ## Licencia
 
@@ -312,11 +316,11 @@ Desktop utility for Linux that changes the icon of **every file with one
 extension** (`*.stl`, `*.obj`, `*.json`…) by writing the matching user MIME
 package and placing the icon where GTK will look for it.
 
-GTK4 + libadwaita interface, a Nemo context-menu action and a command line for
-automation.
+GTK4 + libadwaita interface, a context-menu entry in your file manager (Nemo,
+Nautilus, Dolphin, Thunar, PCManFM) and a command line for scripting.
 
-> **Notice: project generated with AI assistance.** The code, the documentation
-> and the AppImage packaging were written with the help of an AI agent.
+> **Notice: project generated with AI assistance.** The code and the
+> documentation were written with the help of an AI agent.
 
 ## Contents
 
@@ -330,7 +334,6 @@ automation.
 - [Languages](#languages)
 - [Tests](#tests)
 - [Repository layout](#repository-layout)
-- [Building the AppImage](#building-the-appimage)
 - [Licence](#licence)
 
 ## What it does
@@ -356,8 +359,10 @@ automation.
 ## Compatibility
 
 Meant for Linux desktops with **GTK 4 and libadwaita**, that is, the
-GNOME/Cinnamon world. The context-menu integration is for Nemo. The window and
-the command line work on any desktop that has the libraries.
+GNOME/Cinnamon world. `install.sh` detects the file managers present and writes
+the “Cambiar icono” entry in each one’s format (Nemo, Nautilus, Dolphin,
+Thunar, PCManFM); Caja is not supported yet. The window and the command line
+work on any desktop that has the libraries.
 
 | Component | Minimum | Notes |
 |---|---|---|
@@ -365,15 +370,15 @@ the command line work on any desktop that has the libraries.
 | GTK | 4.10 | `Gtk.FileDialog` |
 | libadwaita | 1.5 | `Adw.AlertDialog`, `Adw.PreferencesDialog`, `Adw.AboutDialog` |
 | PyGObject (`python3-gi`) | 3.42 | |
-| PyGObject-cairo (`python3-gi-cairo`) | 3.42 | drawing the SVG with cairo |
-| librsvg (`gi.repository.Rsvg`) | 2.40 | rasterising to PNG |
-| pycairo | 1.20 | PNG drawing |
-| Nemo | 5.x | optional: only the context-menu action |
+| librsvg2-common | 2.40 | gdk-pixbuf SVG loader (rasterising to PNG) |
+| GdkPixbuf (`gi.repository.GdkPixbuf`) | 2.42 | drawing and PNG |
+| shared-mime-info (`update-mime-database`) | — | applying the MIME package |
+| Nemo | 5.x | optional: Nemo, Nautilus, Dolphin, Thunar or PCManFM |
 
 Tested **only** on:
 
 - **Linux Mint 27** (Cinnamon, **Wayland** session), kernel 7.3.6
-- GTK 4.22.4 · libadwaita 1.9.1 · Python 3.14.4 · PyGObject 3.56.2 · pycairo
+- GTK 4.22.4 · libadwaita 1.9.1 · Python 3.14.4 · PyGObject 3.56.2
 - **Mint-Y-Teal** icon theme (chain `Mint-Y → Adwaita → hicolor`)
 
 **Not tested** on: KDE Plasma, XFCE, plain GNOME, other Wayland compositors,
@@ -381,27 +386,6 @@ fractional HiDPI screens, or icon themes that do not follow the `index.theme`
 standard. None of this is guaranteed; patches welcome.
 
 ## Installation
-
-### AppImage (nothing to install)
-
-1. Download `filetype-icon-<version>-x86_64.AppImage` from **Releases**.
-2. Make it executable and run it:
-
-```sh
-chmod +x filetype-icon-*.AppImage
-./filetype-icon-*.AppImage
-```
-
-The AppImage does **not** bundle Python or GTK: it uses the system ones. You
-need the packages from the table above. On Debian/Ubuntu/Mint:
-
-```sh
-sudo apt install python3-gi python3-gi-cairo python3-cairo gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-rsvg-2.0
-```
-
-If something is missing, the AppImage says so on startup instead of failing
-silently. To add it to the menu and to Nemo, see
-[`docs/INSTALL.md`](docs/INSTALL.md).
 
 ### Per-user install (script)
 
@@ -411,10 +395,30 @@ cd filetype-icon
 ./install.sh
 ```
 
+Before copying anything, `install.sh` checks: Python ≥ 3.10, GTK ≥ 4.10,
+libadwaita ≥ 1.5, an SVG rasteriser (gdk-pixbuf loader or librsvg+cairo) and
+`update-mime-database` (shared-mime-info). If `gtk-update-icon-cache` or
+`pgrep` are missing it warns and carries on. It installs nothing: it only
+verifies.
+
+If something is missing it ends by telling you how to fix it:
+
+```
+Missing dependencies:
+- GTK 4.10 or newer  →  gir1.2-gtk-4.0
+...
+Install them with:
+    ./install.sh --install-deps
+```
+
+`--install-deps` detects the distro family (Debian/Ubuntu/Mint, Fedora/RHEL,
+Arch, openSUSE), prints the exact `sudo` command, asks for confirmation and
+runs it; afterwards it re-checks. `--yes` skips the question.
+
 It copies the application to `~/.local/share/filetype-icon/app`, drops the
 launcher in `~/.local/bin/filetype-icon`, the menu entry in
-`~/.local/share/applications/` and the Nemo action in
-`~/.local/share/nemo/actions/`. No `sudo`.
+`~/.local/share/applications/` and the context-menu integration for every
+detected file manager (Nemo, Nautilus, Dolphin, Thunar, PCManFM). No `sudo`.
 
 Uninstall (restores the icons applied first):
 
@@ -531,12 +535,26 @@ To try another language without changing the session:
 
 ```sh
 LANGUAGE=en filetype-icon
-LANGUAGE=fr ./filetype-icon-*.AppImage
 ```
 
 To add a language: copy `po/en.po` to `po/xx.po`, translate it, and compile
 with `msgfmt -o locale/xx/LC_MESSAGES/filetype-icon.mo po/xx.po`. Add the code
 to `LANGUAGES` in `filetypeicon/i18n.py`.
+
+## Ubuntu / GNOME
+
+The app works the same on GNOME (tested on the Ubuntu live ISO): the icon theme
+is read from `Gtk.Settings`, then GSettings (checking the schema exists first:
+Ubuntu has no `org.cinnamon.desktop.interface` and `Gio.Settings.new` aborts the
+process when it is missing), then `gsettings` or `gtk-*/settings.ini`.
+
+In Nautilus the entry is installed as a **script**
+(`~/.local/share/nautilus/scripts/Cambiar icono`), so it shows up under
+right-click → **Scripts** → “Cambiar icono”. When `nautilus-python`
+(`python3-nautilus`) is installed, an extension is added too
+(`~/.local/share/nautilus-python/extensions/`) with the entry in the main menu,
+without the **Scripts** submenu. Both receive the current selection; folders are
+ignored.
 
 ## Tests
 
@@ -552,6 +570,7 @@ python3 tests/test_ui_reactivate.py    # the menu selection does not stick
 python3 tests/test_ui_theme_warning.py # warning dialog and theme overwrite
 python3 tests/test_ui_online.py        # search dialog with fake results
 python3 tests/test_ui_installed.py     # installed-list filter
+python3 tests/test_integration.py      # per-file-manager integration (no desktop)
 ```
 
 The UI tests need a graphical session and **no other instance of the
@@ -566,6 +585,7 @@ filetypeicon/mimedb.py   MIME database (globs, aliases, comments) and plan
 filetypeicon/svgicon.py  validation, PNGs, icon themes and overwriting
 filetypeicon/core.py     MIME package, manifest, restore, restart Nemo
 filetypeicon/ui.py       GTK4/libadwaita window
+filetypeicon/integration.py  per-file-manager menu entry (Nemo, Nautilus…)
 filetypeicon/cli.py      arguments and headless mode
 data/                    .desktop, .nemo_action and AppStream templates
 assets/                  application icon
@@ -573,7 +593,6 @@ po/                      translations (gettext)
 locale/                  compiled catalogues (.mo)
 tests/                   isolated tests in a temporary XDG_DATA_HOME
 docs/                    installation, design and AI notice
-build-appimage.sh        reproducible AppImage packaging
 install.sh, uninstall.sh per-user install/uninstall
 ```
 
@@ -588,17 +607,6 @@ Files it creates in your home directory:
 ~/.local/share/filetype-icon/manifest.json   (what was applied and backups)
 ~/.config/filetype-icon/config.json          (preferences)
 ```
-
-## Building the AppImage
-
-```sh
-./build-appimage.sh
-# -> dist/filetype-icon-<version>-x86_64.AppImage
-```
-
-The script assembles an AppDir with the package, the launcher, the desktop
-entry and the icon, and uses `appimagetool` (downloading it if needed). See
-[`docs/INSTALL.md`](docs/INSTALL.md).
 
 ## Licence
 

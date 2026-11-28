@@ -5,11 +5,10 @@ import os
 import warnings
 import xml.etree.ElementTree as ET
 
-import cairo
 import gi
 
-gi.require_version("Rsvg", "2.0")
-from gi.repository import Rsvg  # noqa: E402
+gi.require_version("GdkPixbuf", "2.0")
+from gi.repository import GdkPixbuf  # noqa: E402
 
 from . import paths
 from .i18n import _  # noqa: E402
@@ -59,27 +58,75 @@ def _check_root(svg_bytes):
         raise SvgError(_("El elemento raíz es «{tag}», no «svg».").format(tag=tag))
 
 
-def render(svg_bytes, size):
+def _render_pixbuf(svg_bytes, size):
+    """Rasteriza con el cargador SVG de gdk-pixbuf (sin depender de cairo)."""
+    loader = GdkPixbuf.PixbufLoader()
+    loader.set_size(int(size), int(size))
+    loader.write(svg_bytes)
+    loader.close()
+    pixbuf = loader.get_pixbuf()
+    if pixbuf is None:
+        raise SvgError(_("El SVG no se pudo rasterizar."))
+    return pixbuf
+
+
+def _render_cairo(svg_bytes, size):
+    """Alternativa clásica: librsvg dibujando sobre cairo."""
+    try:
+        import cairo
+        import gi
+        gi.require_version("Rsvg", "2.0")
+        from gi.repository import Rsvg
+    except Exception as exc:
+        raise SvgError(_("No hay un rasterizador SVG disponible: {error}").format(
+            error=exc)) from exc
     surface = cairo.ImageSurface(cairo.FORMAT_ARGB32, int(size), int(size))
     context = cairo.Context(surface)
-    try:
-        handle = Rsvg.Handle.new_from_data(svg_bytes)
-        rect = Rsvg.Rectangle()
-        rect.x, rect.y = 0.0, 0.0
-        rect.width = rect.height = float(size)
-        handle.render_document(context, rect)
-    except Exception as exc:  # GLib.Error y compañía
-        raise SvgError(_("librsvg no puede dibujar este SVG: {error}").format(
-            error=exc)) from exc
+    handle = Rsvg.Handle.new_from_data(svg_bytes)
+    rect = Rsvg.Rectangle()
+    rect.x, rect.y = 0.0, 0.0
+    rect.width = rect.height = float(size)
+    handle.render_document(context, rect)
     surface.flush()
     return surface
 
 
-def coverage(surface):
+def _raster(svg_bytes, size):
+    """Rasteriza con gdk-pixbuf y, si ese cargador falla, con librsvg+cairo.
+
+    Devuelve un GdkPixbuf o un cairo.ImageSurface. El primer método no necesita
+    `python3-gi-cairo` (que es lo que provoca «could not find foreign type
+    Context» cuando falta); el segundo cubre los sistemas donde el cargador de
+    gdk-pixbuf no está operativo (por ejemplo si su sandbox no puede lanzarse).
+    """
+    try:
+        return _render_pixbuf(svg_bytes, size)
+    except Exception as first:
+        try:
+            return _render_cairo(svg_bytes, size)
+        except Exception:
+            raise first
+
+
+def coverage(obj):
     """Píxeles con alfa distinto de 0; 0 = icono invisible."""
-    width, height = surface.get_width(), surface.get_height()
-    stride = surface.get_stride()
-    data = surface.get_data()
+    if isinstance(obj, GdkPixbuf.Pixbuf):
+        width, height = obj.get_width(), obj.get_height()
+        channels = obj.get_n_channels()
+        if channels < 4:
+            return width * height
+        stride = obj.get_rowstride()
+        data = obj.get_pixels()
+        count = 0
+        for y in range(height):
+            row = data[y * stride:(y + 1) * stride]
+            for x in range(width):
+                if row[4 * x + 3] > 8:
+                    count += 1
+        return count
+    width, height = obj.get_width(), obj.get_height()
+    stride = obj.get_stride()
+    data = obj.get_data()
     count = 0
     for y in range(height):
         row = data[y * stride:(y + 1) * stride]
@@ -94,8 +141,7 @@ def validate(data):
     svg = normalize(data)
     _check_root(svg)
     for size in (256, 48, 16):
-        surface = render(svg, size)
-        if coverage(surface) == 0:
+        if coverage(_raster(svg, size)) == 0:
             raise SvgError(_(
                 "El SVG se puede leer pero no dibuja nada a {size}px "
                 "(¿todo transparente o fuera del viewBox?).").format(size=size))
@@ -103,23 +149,60 @@ def validate(data):
 
 
 def png_bytes(svg_bytes, size):
-    surface = render(svg_bytes, size)
-    buf = io.BytesIO()
-    surface.write_to_png(buf)
-    return buf.getvalue()
+    obj = _raster(svg_bytes, size)
+    if isinstance(obj, GdkPixbuf.Pixbuf):
+        ok, buffer = obj.save_to_bufferv("png", [], [])
+        if not ok or buffer is None:
+            raise SvgError(_("No se pudo generar el PNG del icono."))
+        return bytes(buffer)
+    buffer = io.BytesIO()
+    obj.write_to_png(buffer)
+    return buffer.getvalue()
+
+
+def _gtk_theme():
+    """Tema según Gtk.Settings (solo si GTK ya está inicializado con pantalla)."""
+    try:
+        import gi
+        gi.require_version("Gtk", "4.0")
+        from gi.repository import Gtk
+        settings = Gtk.Settings.get_default()
+        if settings is None:
+            return None
+        return settings.get_property("gtk-icon-theme-name") or None
+    except Exception:
+        return None
 
 
 def _settings_theme():
+    """Tema desde GSettings sin abortar cuando el esquema no existe.
+
+    `Gio.Settings.new()` con un esquema ausente llama a `g_error()` y aborta el
+    proceso (pasa en Ubuntu, que no tiene org.cinnamon.desktop.interface), así
+    que el esquema se comprueba antes con SettingsSchemaSource.
+    """
     try:
         import gi
         gi.require_version("Gio", "2.0")
         from gi.repository import Gio
     except Exception:
         return None
-    for schema in ("org.cinnamon.desktop.interface",
-                   "org.gnome.desktop.interface"):
+    try:
+        source = Gio.SettingsSchemaSource.get_default()
+    except Exception:
+        return None
+    if source is None:
+        return None
+    for schema_id in ("org.cinnamon.desktop.interface",
+                      "org.gnome.desktop.interface"):
         try:
-            value = Gio.Settings.new(schema).get_string("icon-theme")
+            schema = source.lookup(schema_id, True)
+        except Exception:
+            schema = None
+        if schema is None:
+            continue
+        try:
+            value = Gio.Settings.new_full(schema, None, None).get_string("icon-theme")
         except Exception:
             continue
         if value:
@@ -127,11 +210,24 @@ def _settings_theme():
     return None
 
 
-def active_theme():
-    """Tema de iconos activo (Cinnamon, GNOME o settings.ini)."""
-    theme = _settings_theme()
-    if theme:
-        return theme
+def _gsettings_theme():
+    """Consulta el tema con el binario `gsettings` (proceso aparte, sin abortar)."""
+    import subprocess
+    for schema in ("org.cinnamon.desktop.interface",
+                   "org.gnome.desktop.interface"):
+        try:
+            result = subprocess.run(["gsettings", "get", schema, "icon-theme"],
+                                    capture_output=True, text=True, timeout=10)
+        except (OSError, subprocess.SubprocessError):
+            continue
+        value = (result.stdout or "").strip().strip("'\"")
+        if result.returncode == 0 and value:
+            return value
+    return None
+
+
+def _ini_theme():
+    """Tema desde gtk-4.0/settings.ini o gtk-3.0/settings.ini."""
     for relative in ("gtk-4.0/settings.ini", "gtk-3.0/settings.ini"):
         try:
             with open(os.path.join(paths.config_home(), relative),
@@ -139,10 +235,20 @@ def active_theme():
                 for line in fh:
                     key, _, value = line.partition("=")
                     if key.strip() == "gtk-icon-theme-name":
-                        return value.strip() or None
+                        return value.strip().strip("'\"") or None
         except OSError:
             continue
     return None
+
+
+def active_theme():
+    """Tema de iconos activo, sin depender de un escritorio concreto."""
+    for getter in (_gtk_theme, _settings_theme, _gsettings_theme, _ini_theme):
+        theme = getter()
+        if theme:
+            return theme
+    return None
+
 
 
 def icon_bases():

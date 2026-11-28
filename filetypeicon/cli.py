@@ -2,9 +2,10 @@
 
 import argparse
 import json
+import shutil
 import sys
 
-from . import __version__, core, i18n, mimedb, paths, svgicon
+from . import __version__, core, i18n, integration, mimedb, paths, svgicon
 from .i18n import _
 
 
@@ -34,6 +35,14 @@ def main(argv=None):
                                "overwrite = sobrescribirlo también en el tema"))
     parser.add_argument("--prefs", action="store_true",
                         help=_("abrir las preferencias"))
+    parser.add_argument("--install-integrations", action="store_true",
+                        help=_("escribe la entrada de menú en los exploradores instalados"))
+    parser.add_argument("--uninstall-integrations", action="store_true",
+                        help=_("borra las entradas de menú instaladas"))
+    parser.add_argument("--file-managers", action="store_true",
+                        help=_("lista los exploradores detectados (JSON)"))
+    parser.add_argument("--bin", metavar="PATH",
+                        help=_("lanzador que usarán las integraciones"))
     parser.add_argument("--version", action="version", version=__version__)
     args = parser.parse_args(argv)
 
@@ -57,6 +66,21 @@ def main(argv=None):
                           for hit in hits],
             },
         }, indent=2, ensure_ascii=False))
+        return 0
+
+    if args.file_managers:
+        print(integration.as_json(integration.detect()))
+        return 0
+
+    if args.install_integrations:
+        bin_path = args.bin or shutil.which("filetype-icon") or sys.argv[0]
+        entries = integration.install(bin_path)
+        print(integration.report(entries))
+        return 0
+
+    if args.uninstall_integrations:
+        for path in integration.uninstall():
+            print(path)
         return 0
 
     if args.list:
