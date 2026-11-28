@@ -9,9 +9,7 @@ comandos para automatizar.
 
 > **Aviso: proyecto generado con asistencia de IA.** El código, la
 > documentación y el empaquetado AppImage se escribieron con ayuda de un agente
-> de IA (asistencia de IA) a partir de las indicaciones de
-> the author, que revisó y probó el resultado. Alcance exacto en
-> [`docs/AI-GENERATED.md`](docs/AI-GENERATED.md).
+> de IA.
 
 ---
 
