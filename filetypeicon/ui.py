@@ -828,11 +828,9 @@ class App(Adw.Application):
             application_name=_("Cambiar icono"),
             application_icon="preferences-desktop-icons",
             version=__version__,
-            developer_name=_("the author"),
             comments=_("Aplica un icono SVG a todos los archivos de una "
                        "extensión creando el paquete MIME de usuario "
                        "correspondiente."),
-            developers=[_("the author")],
             license_type=Gtk.License.MIT_X11,
         )
         dialog.present(self.get_active_window())

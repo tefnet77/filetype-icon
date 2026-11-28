@@ -283,9 +283,6 @@ msgstr "Apagar miniaturas dos ficheiros selecionados"
 msgid "Si no, se sigue viendo la miniatura y no el icono nuevo."
 msgstr "Caso contrário, continua a ver-se a miniatura em vez do ícone novo."
 
-msgid "the author"
-msgstr "the author"
-
 msgid "Aplica un icono SVG a todos los archivos de una extensión creando el paquete MIME de usuario correspondiente."
 msgstr "Aplica um ícone SVG a todos os ficheiros de uma extensão criando o pacote MIME de utilizador correspondente."
 

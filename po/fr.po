@@ -283,9 +283,6 @@ msgstr "Supprimer les vignettes des fichiers sélectionnés"
 msgid "Si no, se sigue viendo la miniatura y no el icono nuevo."
 msgstr "Sinon, la vignette continue de s'afficher au lieu de la nouvelle icône."
 
-msgid "the author"
-msgstr "the author"
-
 msgid "Aplica un icono SVG a todos los archivos de una extensión creando el paquete MIME de usuario correspondiente."
 msgstr "Applique une icône SVG à tous les fichiers d'une extension en créant le paquet MIME utilisateur correspondant."
 

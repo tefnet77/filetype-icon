@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: filetype-icon 0.1.0\n"
+"Project-Id-Version: filetype-icon 0.2.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 15:18+0100\n"
+"POT-Creation-Date: 2026-11-28 15:28+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -449,11 +449,7 @@ msgstr ""
 msgid "Si no, se sigue viendo la miniatura y no el icono nuevo."
 msgstr ""
 
-#: filetypeicon/ui.py:831 filetypeicon/ui.py:835
-msgid "the author"
-msgstr ""
-
-#: filetypeicon/ui.py:832
+#: filetypeicon/ui.py:831
 msgid ""
 "Aplica un icono SVG a todos los archivos de una extensión creando el paquete "
 "MIME de usuario correspondiente."

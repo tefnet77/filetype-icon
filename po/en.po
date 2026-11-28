@@ -283,9 +283,6 @@ msgstr "Delete thumbnails of the selected files"
 msgid "Si no, se sigue viendo la miniatura y no el icono nuevo."
 msgstr "Otherwise the thumbnail keeps showing instead of the new icon."
 
-msgid "the author"
-msgstr "the author"
-
 msgid "Aplica un icono SVG a todos los archivos de una extensión creando el paquete MIME de usuario correspondiente."
 msgstr "Applies an SVG icon to every file of an extension by creating the matching user MIME package."
 

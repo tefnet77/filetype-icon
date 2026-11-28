@@ -9,8 +9,8 @@ Este repositorio se desarrolló con **asistencia de inteligencia artificial**.
 | Código (`filetypeicon/`) | Generado por IA |
 | Documentación (`README.md`, `docs/`, `CHANGELOG.md`) | Redactada por IA a partir del código y de las pruebas ejecutadas |
 | Empaquetado (`install.sh`, `uninstall.sh`, `build-appimage.sh`, AppImage) | Generado por IA |
-| Requisitos, decisiones de diseño y criterios de aceptación | the author |
-| Pruebas de aceptación en su equipo | the author, con el agente ejecutando las comprobaciones |
+| Requisitos, decisiones de diseño y criterios de aceptación | Quien mantiene el proyecto |
+| Pruebas de aceptación | En el equipo de desarrollo, con el agente ejecutando las comprobaciones |
 
 El agente no es una persona: no hay autoría humana línea a línea del código.
 Se ha revisado su comportamiento mediante pruebas automatizadas y manuales, no
