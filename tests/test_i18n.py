@@ -46,9 +46,12 @@ for idioma in ESPERADO:
     lineas, error = cargar(idioma)
     estado[idioma] = (lineas, error)
 
-# idioma sin catálogo -> español
+# idioma sin catálogo -> inglés por defecto
 lineas_raro, _ = cargar("xx")
 estado["xx"] = (lineas_raro, None)
+# español pedido explícitamente -> textos originales
+lineas_es, _ = cargar("es_ES")
+estado["es_ES"] = (lineas_es, None)
 
 fallos = []
 for idioma, esperado in ESPERADO.items():
@@ -62,9 +65,15 @@ for idioma, esperado in ESPERADO.items():
     if idioma != "es" and detectado != idioma:
         fallos.append(f"{idioma}: idioma detectado {detectado}")
 
-# Sin catálogo debe quedarse el español
-if estado["xx"][0] and estado["xx"][0][1] != "Aplicar":
-    fallos.append(f"xx: debería caer a español y dio {estado['xx'][0][1]}")
+# Sin catálogo debe caer al inglés
+if estado["xx"][0] and estado["xx"][0][1] != "Apply":
+    fallos.append(f"xx: debería caer a inglés y dio {estado['xx'][0][1]}")
+if estado["xx"][0] and estado["xx"][0][0] != "en":
+    fallos.append(f"xx: idioma detectado {estado['xx'][0][0]}, esperaba en")
+
+# Pedir español debe dar los textos originales
+if estado["es_ES"][0] and estado["es_ES"][0][1] != "Aplicar":
+    fallos.append(f"es_ES: debería dar español y dio {estado['es_ES'][0][1]}")
 
 # Los .po no deben estar vacíos y los .mo deben existir
 for idioma in ("en", "fr", "de", "pt", "it"):

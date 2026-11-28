@@ -3,6 +3,14 @@
 Todas las fechas en formato AAAA-MM-DD. El proyecto sigue versionado
 semántico (`MAYOR.MENOR.PARCHE`).
 
+## 0.2.1 — 2026-11-29
+
+### Cambiado
+
+- Si el idioma del sistema no tiene catálogo, la interfaz pasa a **inglés** en
+  vez de quedarse en español. El español sigue siendo el idioma original y se
+  usa cuando se pide explícitamente (`LANG=es_ES`, `LANGUAGE=es`).
+
 ## 0.2.0 — 2026-11-29
 
 ### Añadido

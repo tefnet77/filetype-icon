@@ -201,7 +201,9 @@ idioma del sistema, en este orden: `LANGUAGE`, `LC_ALL`, `LC_MESSAGES`, `LANG`.
 | Portugués | `pt` | completo |
 | Italiano | `it` | completo |
 
-Si el idioma pedido no tiene catálogo, se queda el español. Los textos están en
+Si el idioma pedido no tiene catálogo, la aplicación usa **inglés**. El español
+es el idioma original de los textos, así que pedirlo (`es`, `es_ES`…) devuelve
+los textos tal cual. Los textos están en
 `po/<idioma>.po` (gettext) y los catálogos compilados en
 `locale/<idioma>/LC_MESSAGES/filetype-icon.mo`.
 

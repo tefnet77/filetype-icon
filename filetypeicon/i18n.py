@@ -57,25 +57,48 @@ def _env_languages():
     return codes
 
 
-def setup():
-    """Carga el catálogo del idioma del sistema. Idempotente."""
-    global _catalog, _language
-    codes = _env_languages()
+def _load(codes):
+    """Primer catálogo encontrado para esos códigos, o None."""
     for directory in _locale_dirs():
         if not os.path.isdir(directory):
             continue
         try:
-            catalog = gettext.translation(DOMAIN, directory,
-                                         languages=codes or None,
-                                         fallback=False)
+            return gettext.translation(DOMAIN, directory, languages=codes,
+                                       fallback=False)
         except (OSError, ValueError):
             continue
-        _catalog = catalog
-        _language = (catalog.info().get("language")
-                     or (codes[0] if codes else "es")).split("_")[0]
+    return None
+
+
+def setup():
+    """Carga el catálogo del idioma del sistema.
+
+    Orden: idioma pedido → inglés si no hay catálogo → español (original).
+    Idempotente.
+    """
+    global _catalog, _language
+    codes = _env_languages()
+
+    # El español es el idioma original (no tiene catálogo): si se pide, se usa
+    # tal cual, sin caer al inglés.
+    for code in codes:
+        if code.split("_")[0].lower() == "es":
+            _catalog = gettext.NullTranslations()
+            _language = "es"
+            return _language
+
+    catalog = _load(codes) if codes else None
+    if catalog is None:
+        # Sin catálogo para el idioma pedido: inglés por defecto.
+        catalog = _load(["en"])
+    if catalog is None:
+        _catalog = gettext.NullTranslations()
+        _language = "es"
         return _language
-    _catalog = gettext.NullTranslations()
-    _language = "es"
+
+    _catalog = catalog
+    _language = (catalog.info().get("language")
+                 or (codes[0] if codes else "en")).split("_")[0].lower()
     return _language
 
 

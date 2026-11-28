@@ -45,6 +45,11 @@
   </categories>
 
   <releases>
+    <release version="0.2.1" date="2026-11-29">
+      <description>
+        <p>Si el idioma del sistema no tiene catálogo se usa el inglés.</p>
+      </description>
+    </release>
     <release version="0.2.0" date="2026-11-29">
       <description>
         <p>Traducciones (inglés, francés, alemán, portugués e italiano) según el
