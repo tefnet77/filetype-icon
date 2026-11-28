@@ -232,8 +232,10 @@ python3 tests/test_ui_online.py        # diálogo de búsqueda con resultados fa
 python3 tests/test_ui_installed.py     # filtro de la lista instalada
 ```
 
-Las de interfaz necesitan sesión gráfica. Todas usan `XDG_*` temporales: no
-tocan los iconos ni el escritorio reales.
+Las de interfaz necesitan sesión gráfica y que **no haya otra instancia de la
+aplicación abierta**: la app es de instancia única, así que una ventana abierta
+hace que las pruebas se queden sin ventana propia y fallen. Todas usan `XDG_*`
+temporales: no tocan los iconos ni el escritorio reales.
 
 ## Estructura del repositorio
 
