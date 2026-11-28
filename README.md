@@ -11,6 +11,8 @@ comandos para automatizar.
 > documentación y el empaquetado AppImage se escribieron con ayuda de un agente
 > de IA.
 
+**Español** · [English](#english)
+
 ---
 
 ## Índice
@@ -212,7 +214,7 @@ Para probar otro idioma sin cambiar la sesión:
 
 ```sh
 LANGUAGE=en filetype-icon
-LANGUAGE=fr ./filetype-icon-0.2.0-x86_64.AppImage
+LANGUAGE=fr ./filetype-icon-*.AppImage
 ```
 
 Para añadir un idioma: copia `po/en.po` a `po/xx.po`, traduce, y compila con
@@ -287,3 +289,296 @@ MIT. Ver [`LICENSE`](LICENSE).
 
 Los iconos descargados desde uxwing.com conservan **su** licencia: la búsqueda
 en línea solo descarga el SVG que elijas y no se distribuye con el programa.
+
+---
+
+# English
+
+[Español](#cambiar-icono--filetype-icon) · **English**
+
+Desktop utility for Linux that changes the icon of **every file with one
+extension** (`*.stl`, `*.obj`, `*.json`…) by writing the matching user MIME
+package and placing the icon where GTK will look for it.
+
+GTK4 + libadwaita interface, a Nemo context-menu action and a command line for
+automation.
+
+> **Notice: project generated with AI assistance.** The code, the documentation
+> and the AppImage packaging were written with the help of an AI agent.
+
+## Contents
+
+- [What it does](#what-it-does)
+- [Compatibility](#compatibility)
+- [Installation](#installation)
+- [Usage](#usage)
+- [How it works](#how-it-works)
+- [Command line](#command-line)
+- [Preferences](#preferences)
+- [Languages](#languages)
+- [Tests](#tests)
+- [Repository layout](#repository-layout)
+- [Building the AppImage](#building-the-appimage)
+- [Licence](#licence)
+
+## What it does
+
+- Changes the icon of a whole file type, not of a single file.
+- When several extensions share a type (`.jpg`/`.jpeg`, `.step`/`.stp`), it
+  creates a type of its own (`application/x-ext-<ext>`) so the others are left
+  alone.
+- Installs the icon under **the name GTK asks for** (`model-stl`), not an
+  invented one: that is the only way to beat the system icons.
+- Generates the 16–256 px PNGs (and `@2`) so the icon is neither hidden behind
+  an old PNG nor blurry.
+- Really validates the SVG (UTF-16 → UTF-8 and an actual librsvg render): an
+  unreadable SVG is skipped silently by GTK and you end up seeing the generic
+  icon.
+- Detects when **the active icon theme already draws that icon** and warns
+  before installing: you may overwrite it in the theme (including its
+  `-symbolic` variant) or install anyway knowing it will not show.
+- “Restore” undoes everything: icons, MIME package and whatever was overwritten
+  in the theme.
+- Interface and messages **in the system language** (es, en, fr, de, pt, it).
+
+## Compatibility
+
+Meant for Linux desktops with **GTK 4 and libadwaita**, that is, the
+GNOME/Cinnamon world. The context-menu integration is for Nemo. The window and
+the command line work on any desktop that has the libraries.
+
+| Component | Minimum | Notes |
+|---|---|---|
+| Python | 3.10 | `str \| None` annotations |
+| GTK | 4.10 | `Gtk.FileDialog` |
+| libadwaita | 1.5 | `Adw.AlertDialog`, `Adw.PreferencesDialog`, `Adw.AboutDialog` |
+| PyGObject (`python3-gi`) | 3.42 | |
+| PyGObject-cairo (`python3-gi-cairo`) | 3.42 | drawing the SVG with cairo |
+| librsvg (`gi.repository.Rsvg`) | 2.40 | rasterising to PNG |
+| pycairo | 1.20 | PNG drawing |
+| Nemo | 5.x | optional: only the context-menu action |
+
+Tested **only** on:
+
+- **Linux Mint 27** (Cinnamon, **Wayland** session), kernel 7.3.6
+- GTK 4.22.4 · libadwaita 1.9.1 · Python 3.14.4 · PyGObject 3.56.2 · pycairo
+- **Mint-Y-Teal** icon theme (chain `Mint-Y → Adwaita → hicolor`)
+
+**Not tested** on: KDE Plasma, XFCE, plain GNOME, other Wayland compositors,
+fractional HiDPI screens, or icon themes that do not follow the `index.theme`
+standard. None of this is guaranteed; patches welcome.
+
+## Installation
+
+### AppImage (nothing to install)
+
+1. Download `filetype-icon-<version>-x86_64.AppImage` from **Releases**.
+2. Make it executable and run it:
+
+```sh
+chmod +x filetype-icon-*.AppImage
+./filetype-icon-*.AppImage
+```
+
+The AppImage does **not** bundle Python or GTK: it uses the system ones. You
+need the packages from the table above. On Debian/Ubuntu/Mint:
+
+```sh
+sudo apt install python3-gi python3-gi-cairo python3-cairo gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-rsvg-2.0
+```
+
+If something is missing, the AppImage says so on startup instead of failing
+silently. To add it to the menu and to Nemo, see
+[`docs/INSTALL.md`](docs/INSTALL.md).
+
+### Per-user install (script)
+
+```sh
+git clone https://github.com/tefnet77/filetype-icon.git
+cd filetype-icon
+./install.sh
+```
+
+It copies the application to `~/.local/share/filetype-icon/app`, drops the
+launcher in `~/.local/bin/filetype-icon`, the menu entry in
+`~/.local/share/applications/` and the Nemo action in
+`~/.local/share/nemo/actions/`. No `sudo`.
+
+Uninstall (restores the icons applied first):
+
+```sh
+./uninstall.sh
+```
+
+Manual steps and per-distro dependencies: [`docs/INSTALL.md`](docs/INSTALL.md).
+
+## Usage
+
+### From Nemo
+
+Right-click one or more files → **Change icon**. The window opens with the
+extension already filled in; pick the SVG (or search online) and press
+**Apply**. When opened from a selection, the window closes when it is done.
+
+### Opened by hand
+
+From the application menu you can type the extension and apply to several at
+once. In this case the window **stays open** after applying or restoring: it
+shows a message and lets you keep working on other extensions.
+
+### Restoring
+
+The “Custom icons” list shows what the application has touched, with a
+**Restore** button per extension. It leaves the type as it was and removes the
+installed icons, including those overwritten in the theme. Whatever was
+replaced stays in `~/.local/share/filetype-icon/backups/` for manual recovery.
+
+## How it works
+
+1. **MIME type.** GIO is asked which type matches the extension. If several
+   extensions share it, a dedicated type `application/x-ext-<ext>` is created
+   so the others are not dragged along.
+2. **User package.** `~/.local/share/mime/packages/<type>.xml` is written with
+   the original `<glob>`, alias, `sub-class-of` and `<generic-icon>` entries,
+   pointing at the new icon. Then `update-mime-database`.
+3. **Icon name.** `model/stl` → `model-stl`. GTK looks that name up before the
+   generic one; a made-up name would be hidden by the theme's.
+4. **Where it goes.** `~/.local/share/icons/hicolor/…` (last link of the chain,
+   works with any theme) and the active theme directory.
+5. **Precedence.** If the active theme or one of its ancestors already has that
+   name, its icon wins. This is detected by walking `Inherits=` and the
+   directories declared in each `index.theme`, and you are offered to overwrite
+   it in the user copy of the theme that provides it, honouring its real layout
+   (`mimetypes/48`, `@2x`…), including the `-symbolic` variant.
+6. **Cache.** `gtk-update-icon-cache` on every directory touched. A stale
+   `icon-theme.cache` makes GTK ignore new icons.
+7. **Clients.** Nemo remembers each file's icon when it loads a view, hence the
+   option to restart it (`nemo -q` + `nemo-desktop`) after applying or
+   restoring.
+
+Finer details (a PNG beating the SVG, UTF-16 SVGs, `lookup_by_gicon` picking
+the generic icon) are explained in [`docs/DESIGN.md`](docs/DESIGN.md).
+
+## Command line
+
+```sh
+filetype-icon                       # opens the interface
+filetype-icon --plan stl            # what it would do, changes nothing (includes theme_conflict)
+filetype-icon --apply-ext stl --svg icon.svg
+filetype-icon --apply-ext json --svg icon.svg --theme overwrite
+filetype-icon --list                # extensions with a custom icon (JSON)
+filetype-icon --restore stl
+filetype-icon --version
+```
+
+Options: `--no-png` (SVG only), `--no-thumbs` (keep thumbnails),
+`--prefs` (open preferences), `--theme keep|overwrite`.
+
+`--plan` and `--apply-ext` print JSON with `warnings`, `theme` and `visible`,
+ready to be used from scripts.
+
+## Preferences
+
+- **Restart Nemo automatically** after applying or restoring (off by default).
+- **Generate 16–256 PNGs** (recommended).
+- **Delete the cached thumbnail** of the selected files.
+
+## Languages
+
+The interface, messages and command-line help are translated from the system
+language, in this order: `LANGUAGE`, `LC_ALL`, `LC_MESSAGES`, `LANG`.
+
+| Language | Code | Status |
+|---|---|---|
+| Spanish | `es` | source (original texts) |
+| English | `en` | complete |
+| French | `fr` | complete |
+| German | `de` | complete |
+| Portuguese | `pt` | complete |
+| Italian | `it` | complete |
+
+If the requested language has no catalogue, the application uses **English**.
+Spanish is the original language of the texts, so asking for it (`es`,
+`es_ES`…) returns them unchanged. Texts live in `po/<language>.po` (gettext)
+and the compiled catalogues in
+`locale/<language>/LC_MESSAGES/filetype-icon.mo`.
+
+To try another language without changing the session:
+
+```sh
+LANGUAGE=en filetype-icon
+LANGUAGE=fr ./filetype-icon-*.AppImage
+```
+
+To add a language: copy `po/en.po` to `po/xx.po`, translate it, and compile
+with `msgfmt -o locale/xx/LC_MESSAGES/filetype-icon.mo po/xx.po`. Add the code
+to `LANGUAGES` in `filetypeicon/i18n.py`.
+
+## Tests
+
+```sh
+python3 tests/test_core.py             # MIME logic, isolated in a temporary XDG
+python3 tests/test_online.py           # uxwing parser (no network)
+python3 tests/test_i18n.py             # translations and English fallback
+python3 tests/test_theme_overwrite.py  # theme conflict: detect, overwrite, restore
+python3 tests/test_ui_apply.py         # real interface (needs a display)
+python3 tests/test_ui_restore.py       # restoring without a selection keeps the window
+python3 tests/test_ui_restore_ctx.py   # restoring with a selection closes it
+python3 tests/test_ui_reactivate.py    # the menu selection does not stick
+python3 tests/test_ui_theme_warning.py # warning dialog and theme overwrite
+python3 tests/test_ui_online.py        # search dialog with fake results
+python3 tests/test_ui_installed.py     # installed-list filter
+```
+
+The UI tests need a graphical session and **no other instance of the
+application running**: the app is single-instance, so an open window leaves the
+tests without a window of their own and they fail. All of them use temporary
+`XDG_*` directories: they never touch your real icons or desktop.
+
+## Repository layout
+
+```
+filetypeicon/mimedb.py   MIME database (globs, aliases, comments) and plan
+filetypeicon/svgicon.py  validation, PNGs, icon themes and overwriting
+filetypeicon/core.py     MIME package, manifest, restore, restart Nemo
+filetypeicon/ui.py       GTK4/libadwaita window
+filetypeicon/cli.py      arguments and headless mode
+data/                    .desktop, .nemo_action and AppStream templates
+assets/                  application icon
+po/                      translations (gettext)
+locale/                  compiled catalogues (.mo)
+tests/                   isolated tests in a temporary XDG_DATA_HOME
+docs/                    installation, design and AI notice
+build-appimage.sh        reproducible AppImage packaging
+install.sh, uninstall.sh per-user install/uninstall
+```
+
+Files it creates in your home directory:
+
+```
+~/.local/share/mime/packages/<type>.xml
+~/.local/share/icons/<active-theme>/{scalable,16x16..256x256}/mimetypes/<type>.{svg,png}
+~/.local/share/icons/hicolor/{scalable,16x16..256x256}/mimetypes/<type>.{svg,png}
+~/.local/share/icons/<system theme>/mimetypes/<size>/<type>[-symbolic].{svg,png}
+                                          (only when overwriting in the theme)
+~/.local/share/filetype-icon/manifest.json   (what was applied and backups)
+~/.config/filetype-icon/config.json          (preferences)
+```
+
+## Building the AppImage
+
+```sh
+./build-appimage.sh
+# -> dist/filetype-icon-<version>-x86_64.AppImage
+```
+
+The script assembles an AppDir with the package, the launcher, the desktop
+entry and the icon, and uses `appimagetool` (downloading it if needed). See
+[`docs/INSTALL.md`](docs/INSTALL.md).
+
+## Licence
+
+MIT. See [`LICENSE`](LICENSE).
+
+Icons downloaded from uxwing.com keep **their** licence: the online search only
+downloads the SVG you pick and it is not distributed with the program.
