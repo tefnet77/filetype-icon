@@ -46,7 +46,17 @@ find "$APPDIR" -name '__pycache__' -type d -prune -exec rm -rf {} + 2>/dev/null 
 
 cp "$HERE/assets/$APP.svg" "$APPDIR/usr/share/icons/hicolor/scalable/apps/$APP.svg"
 cp "$HERE/assets/$APP.svg" "$APPDIR/$APP.svg"
-ln -sf "$APP.svg" "$APPDIR/.DirIcon"
+mkdir -p "$APPDIR/usr/share/icons/hicolor/256x256/apps"
+PYTHONPATH="$HERE" "$PYTHON" - "$HERE/assets/$APP.svg" \
+    "$APPDIR/.DirIcon" "$APPDIR/usr/share/icons/hicolor/256x256/apps/$APP.png" <<'PY'
+import sys
+from filetypeicon import svgicon
+data = open(sys.argv[1], "rb").read()
+png = svgicon.png_bytes(data, 256)
+for destino in sys.argv[2:]:
+    with open(destino, "wb") as fh:
+        fh.write(png)
+PY
 cp "$HERE/data/org.filetypeicon.FiletypeIcon.metainfo.xml" "$APPDIR/usr/share/metainfo/"
 
 cat > "$APPDIR/usr/bin/$APP" <<'LAUNCH'
