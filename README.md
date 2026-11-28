@@ -10,6 +10,10 @@ automatizar.
 
 > **Aviso: proyecto generado con asistencia de IA.** El código y la
 > documentación se escribieron con ayuda de un agente de IA.
+>
+> **Estado: experimental.** No hay paquetes ni binarios publicados: se instala
+> desde el código (script o `.deb` que generes tú) y no se considera probado
+> hasta validarlo en varias distribuciones. Son esperables fallos y cambios.
 
 **Español** · [English](#english)
 
@@ -118,6 +122,8 @@ Desinstalar (restaura antes los iconos aplicados):
 Pasos manuales y dependencias por distro: [`docs/INSTALL.md`](docs/INSTALL.md).
 
 ### Paquete .deb (Debian, Ubuntu, Mint)
+
+No hay `.deb` publicado: se construye en local.
 
 ```sh
 ./build-deb.sh
@@ -340,6 +346,11 @@ Nautilus, Dolphin, Thunar, PCManFM) and a command line for scripting.
 
 > **Notice: project generated with AI assistance.** The code and the
 > documentation were written with the help of an AI agent.
+>
+> **Status: experimental.** No packages or binaries are published: install it
+> from source (the script, or a `.deb` you build yourself) and treat it as
+> untested until it has been validated on several distributions. Breakage and
+> changes are expected.
 
 ## Contents
 
@@ -448,6 +459,8 @@ Uninstall (restores the icons applied first):
 Manual steps and per-distro dependencies: [`docs/INSTALL.md`](docs/INSTALL.md).
 
 ### .deb package (Debian, Ubuntu, Mint)
+
+No `.deb` is published: build it locally.
 
 ```sh
 ./build-deb.sh

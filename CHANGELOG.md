@@ -3,6 +3,15 @@
 Todas las fechas en formato AAAA-MM-DD. El proyecto sigue versionado
 semántico (`MAYOR.MENOR.PARCHE`).
 
+## 0.6.1 — 2026-11-28
+
+### Cambiado
+
+- README (ES/EN): aviso de **estado experimental** —sin paquetes ni binarios
+  publicados— y aclaración de que el `.deb` se construye en local.
+- Se retira la release `v0.6.0` y su etiqueta de GitHub hasta haber probado la
+  aplicación en varias distribuciones.
+
 ## 0.6.0 — 2026-11-28
 
 ### Añadido
